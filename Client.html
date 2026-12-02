@@ -139,6 +139,29 @@
     return `<label>${label}${control}</label>`;
   }
 
+  function showChangePassword() {
+    ACTIVE = ''; CURRENT_DATA = null; setActiveNavigation('');
+    $('mainContent').innerHTML = `
+      <div class="page-head"><div><h1 class="page-title">Ganti Password</h1><p class="muted">Perbarui password akun Anda secara berkala.</p></div></div>
+      <section class="panel editor"><form id="passwordForm">
+        <label>Password lama<input name="currentPassword" type="password" autocomplete="current-password" required></label>
+        <label>Password baru<input name="newPassword" type="password" autocomplete="new-password" minlength="12" required><small class="muted">Minimal 12 karakter.</small></label>
+        <label>Ulangi password baru<input name="confirmPassword" type="password" autocomplete="new-password" minlength="12" required></label>
+        <div class="form-actions"><button type="submit">Simpan Password</button><button type="button" class="secondary" id="cancelPassword">Batal</button></div>
+      </form></section>`;
+    $('cancelPassword').addEventListener('click', showDashboard);
+    $('passwordForm').addEventListener('submit', async event => {
+      event.preventDefault();
+      const form = event.currentTarget, current = form.elements.currentPassword.value;
+      const nextPassword = form.elements.newPassword.value, confirm = form.elements.confirmPassword.value;
+      if (nextPassword !== confirm) { showError(new Error('Konfirmasi password baru tidak sama.')); return; }
+      const submit = form.querySelector('[type="submit"]'); submit.disabled = true;
+      try { await call('changePassword', TOKEN, current, nextPassword); form.reset(); toast('Password berhasil diperbarui.'); await showDashboard(); }
+      catch (error) { showError(error); submit.disabled = false; }
+    });
+  }
+
   $('homeButton').addEventListener('click', showDashboard);
+  $('changePasswordButton').addEventListener('click', showChangePassword);
   $('logoutButton').addEventListener('click', async () => { try { await call('logout', TOKEN); } catch (error) {} TOKEN = ''; window.location.reload(); });
 })();
