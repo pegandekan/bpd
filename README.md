@@ -9,7 +9,8 @@ Paket aplikasi SIP-BPD berbasis Google Sheets + Google Apps Script, dengan Cloud
 - `Client.html`: navigasi, dashboard, formulir, pencarian, cetak, dan ekspor CSV.
 - `appsscript.json`: manifest Google Apps Script.
 - `wrangler.jsonc`, `src/worker.js`, `public/index.html`: konfigurasi Cloudflare Worker.
-- `releases/v1.2/`: paket versi sebelumnya.\n- `releases/v1.3/`: paket dengan pembuatan password admin awal otomatis dan fitur ganti password.
+- `releases/v1.2/`: paket versi sebelumnya.
+- `releases/v1.3/`: paket dengan pembuatan password admin awal otomatis dan fitur ganti password.
 
 ## Instalasi Google Apps Script
 
@@ -19,10 +20,11 @@ Paket aplikasi SIP-BPD berbasis Google Sheets + Google Apps Script, dengan Cloud
 4. Buat file HTML bernama persis `Index`, `Styles`, dan `Client`, lalu salin isi file HTML dari repositori. Jangan menambahkan ekstensi .html pada nama file di editor Apps Script.
 5. Pastikan manifest `appsscript.json` menggunakan zona waktu Asia/Jakarta dan runtime V8.
 6. Simpan proyek. Pilih fungsi `setupSystem`, jalankan, dan berikan izin. Fungsi ini membuat sheet inti dan 15 buku administrasi.
-7. Jalankan `createInitialAdminWizard` untuk membuat admin awal. Sistem membuat password acak yang kuat dan menampilkannya satu kali melalui dialog Apps Script. Catat password tersebut; password tidak disimpan sebagai teks biasa dan tidak dapat dimunculkan kembali. Username admin adalah `admin`.\n8. Setelah login, pilih **Ganti Password** pada bagian kanan atas aplikasi untuk mengganti password awal. Password baru minimal 12 karakter dan harus dikonfirmasi.
+7. Jalankan `createInitialAdminWizard` untuk membuat admin awal. Sistem membuat password acak yang kuat dan menampilkannya satu kali melalui dialog Apps Script. Catat password tersebut; password tidak disimpan sebagai teks biasa dan tidak dapat dimunculkan kembali. Username admin adalah `admin`.
+8. Setelah login, pilih **Ganti Password** pada bagian kanan atas aplikasi untuk mengganti password awal. Password baru minimal 12 karakter dan harus dikonfirmasi.
 9. Jalankan `systemHealthCheck` dan pastikan hasil `ok: true`.
 10. Pilih **Deploy > New deployment > Web app**. Untuk pengujian internal, gunakan **Execute as: Me** dan batasi **Who has access** sesuai kebijakan organisasi.
-10. Salin URL Web App yang berakhiran `/exec`.
+11. Salin URL Web App yang berakhiran `/exec`.
 
 ## Hubungkan Cloudflare
 
