@@ -6,7 +6,7 @@ Paket aplikasi SIP-BPD berbasis Google Sheets + Google Apps Script, dengan Cloud
 - `Code.gs`: backend, autentikasi, hak akses, CRUD, audit log, dan pemeriksaan kesehatan.
 - `Index.html`: halaman login dan aplikasi.
 - `Styles.html`: desain responsif dan cetak.
-- `Client.html`: navigasi, dashboard, formulir, pencarian, cetak, dan ekspor CSV.
+- `Client.html`: navigasi, dashboard, formulir, pencarian, cetak, ekspor CSV, dan ganti password.
 - `appsscript.json`: manifest Google Apps Script.
 - `wrangler.jsonc`, `src/worker.js`, `public/index.html`: konfigurasi Cloudflare Worker.
 - `releases/v1.2/`: paket versi sebelumnya.
