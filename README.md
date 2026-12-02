@@ -1,4 +1,4 @@
-# SIP-BPD Desa Pegandekan — Versi 1.2
+# SIP-BPD Desa Pegandekan — Versi 1.3
 
 Paket aplikasi SIP-BPD berbasis Google Sheets + Google Apps Script, dengan Cloudflare Worker sebagai alamat masuk/pengarah opsional.
 
@@ -9,7 +9,7 @@ Paket aplikasi SIP-BPD berbasis Google Sheets + Google Apps Script, dengan Cloud
 - `Client.html`: navigasi, dashboard, formulir, pencarian, cetak, dan ekspor CSV.
 - `appsscript.json`: manifest Google Apps Script.
 - `wrangler.jsonc`, `src/worker.js`, `public/index.html`: konfigurasi Cloudflare Worker.
-- `releases/v1.2/`: salinan paket Apps Script yang dibekukan untuk versi 1.2.
+- `releases/v1.2/`: paket versi sebelumnya.\n- `releases/v1.3/`: paket dengan pembuatan password admin awal otomatis dan fitur ganti password.
 
 ## Instalasi Google Apps Script
 
@@ -19,9 +19,9 @@ Paket aplikasi SIP-BPD berbasis Google Sheets + Google Apps Script, dengan Cloud
 4. Buat file HTML bernama persis `Index`, `Styles`, dan `Client`, lalu salin isi file HTML dari repositori. Jangan menambahkan ekstensi .html pada nama file di editor Apps Script.
 5. Pastikan manifest `appsscript.json` menggunakan zona waktu Asia/Jakarta dan runtime V8.
 6. Simpan proyek. Pilih fungsi `setupSystem`, jalankan, dan berikan izin. Fungsi ini membuat sheet inti dan 15 buku administrasi.
-7. Jalankan `createInitialAdminWizard` untuk membuat admin awal. Password minimal 12 karakter.
-8. Jalankan `systemHealthCheck` dan pastikan hasil `ok: true`.
-9. Pilih **Deploy > New deployment > Web app**. Untuk pengujian internal, gunakan **Execute as: Me** dan batasi **Who has access** sesuai kebijakan organisasi.
+7. Jalankan `createInitialAdminWizard` untuk membuat admin awal. Sistem membuat password acak yang kuat dan menampilkannya satu kali melalui dialog Apps Script. Catat password tersebut; password tidak disimpan sebagai teks biasa dan tidak dapat dimunculkan kembali. Username admin adalah `admin`.\n8. Setelah login, pilih **Ganti Password** pada bagian kanan atas aplikasi untuk mengganti password awal. Password baru minimal 12 karakter dan harus dikonfirmasi.
+9. Jalankan `systemHealthCheck` dan pastikan hasil `ok: true`.
+10. Pilih **Deploy > New deployment > Web app**. Untuk pengujian internal, gunakan **Execute as: Me** dan batasi **Who has access** sesuai kebijakan organisasi.
 10. Salin URL Web App yang berakhiran `/exec`.
 
 ## Hubungkan Cloudflare
@@ -55,4 +55,4 @@ Jangan commit `.clasp.json` yang berisi ID proyek pribadi ke repositori publik. 
 - Versi 1.2 merupakan paket konfigurasi dan deployment; bukan klaim bahwa aplikasi telah live atau bahwa migrasi backend ke Cloudflare telah selesai.
 
 ## Versi
-- 1.2 — paket Apps Script dibekukan, manifest ditambahkan, dan panduan penghubungan Cloudflare diperjelas.
+- 1.3 — password admin awal dibuat acak dan hanya ditampilkan satu kali; fitur ganti password ditambahkan ke antarmuka.
