@@ -5,7 +5,7 @@
   "compatibility_date": "2026-11-12",
   "routes": [
     {
-      "pattern": "pegandekan.my.id",
+      "pattern": "bpd.pegandekan.my.id",
       "custom_domain": true
     }
   ],
