@@ -2,6 +2,8 @@
 
 Paket aplikasi SIP-BPD berbasis Google Sheets + Google Apps Script, dengan Cloudflare Worker sebagai alamat masuk/pengarah opsional.
 
+**Domain utama Cloudflare:** https://pegandekan.my.id
+
 ## Isi aplikasi
 - `Code.gs`: backend, autentikasi, hak akses, CRUD, audit log, dan pemeriksaan kesehatan.
 - `Index.html`: halaman login dan aplikasi.
@@ -26,15 +28,18 @@ Paket aplikasi SIP-BPD berbasis Google Sheets + Google Apps Script, dengan Cloud
 10. Pilih **Deploy > New deployment > Web app**. Untuk pengujian internal, gunakan **Execute as: Me** dan batasi **Who has access** sesuai kebijakan organisasi.
 11. Salin URL Web App yang berakhiran `/exec`.
 
-## Hubungkan Cloudflare
+## Hubungkan Cloudflare dan domain pegandekan.my.id
 
-1. Deploy Worker dari root repositori dengan `npx wrangler deploy`.
-2. Pada Cloudflare, buka Worker **sip-bpd-pegandekan** > **Settings > Variables and Secrets**.
-3. Tambahkan variable teks `SIP_BPD_GAS_URL` dengan URL Web App Apps Script yang berakhiran `/exec`.
-4. Simpan dan lakukan redeploy bila diminta.
-5. Buka domain Worker untuk menguji pengalihan ke aplikasi.
+1. Pastikan zone `pegandekan.my.id` sudah ditambahkan ke Cloudflare dan berstatus **Active**.
+2. Pastikan nameserver di registrar sama persis dengan nameserver yang diberikan Cloudflare.
+3. Periksa record DNS yang sudah ada. Jika ada CNAME di hostname akar `pegandekan.my.id`, selesaikan konflik sebelum Custom Domain dibuat. Jangan menghapus record email (MX/TXT) yang masih digunakan.
+4. Deploy Worker dari root repositori dengan `npx wrangler deploy`. File `wrangler.jsonc` sudah mengatur Custom Domain `pegandekan.my.id`.
+5. Pada Cloudflare, buka Worker **sip-bpd-pegandekan** > **Settings > Variables and Secrets**.
+6. Tambahkan variable teks `SIP_BPD_GAS_URL` dengan URL Web App Apps Script yang berakhiran `/exec`.
+7. Simpan dan lakukan redeploy bila diminta.
+8. Uji `https://pegandekan.my.id`.
 
-Cloudflare saat ini hanya menjadi pintu masuk/pengarah. Aplikasi berjalan di Google Apps Script karena frontend menggunakan `google.script.run`. Ini bukan reverse proxy penuh dan URL akhir browser akan menuju domain Google Apps Script.
+Cloudflare saat ini hanya menjadi pintu masuk/pengarah. Aplikasi berjalan di Google Apps Script karena frontend menggunakan `google.script.run`. Ini bukan reverse proxy penuh dan URL akhir browser akan menuju domain Google Apps Script. Domain `www.pegandekan.my.id` belum diaktifkan dalam konfigurasi ini.
 
 ## Opsi sinkronisasi menggunakan clasp
 
