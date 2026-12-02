@@ -3,6 +3,12 @@
   "name": "sip-bpd-pegandekan",
   "main": "src/worker.js",
   "compatibility_date": "2026-11-12",
+  "routes": [
+    {
+      "pattern": "pegandekan.my.id",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS"
