@@ -64,7 +64,7 @@ main{min-width:0}
   .tablewrap table{font-size:12px}
   th,td{padding:9px 10px}
 }
-@media(prefers-reduced-motion:reduce){#sidebar,.sidebar-backdrop{transition:none}}
+.install-app-fab{position:fixed;right:18px;bottom:18px;z-index:120;display:flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid #cbd9e7;border-radius:999px;background:#fff;color:#123e70;box-shadow:0 8px 28px #102f4d25;font-weight:750;font-size:13px}.install-app-fab img{width:27px;height:27px;border-radius:50%;object-fit:contain}.install-app-fab:disabled{opacity:.7;cursor:default}@media(max-width:520px){.install-app-fab{right:12px;bottom:12px;padding:8px 11px;font-size:12px}}@media(prefers-reduced-motion:reduce){#sidebar,.sidebar-backdrop{transition:none}}
 </style></head>
 <body>
 <div id="loginView" class="login-wrap"><form id="loginForm" class="login-card">
@@ -73,8 +73,9 @@ main{min-width:0}
 <label for="password">Password</label><div class="password-field"><input id="password" type="password" autocomplete="current-password" required><button type="button" class="toggle-password" data-target="password" aria-label="Tampilkan password" title="Tampilkan password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
 <button id="loginBtn">Masuk ke SIP-BPD</button><div id="loginError" class="error" role="alert"></div>
 </form></div>
+<button type="button" id="installAppBtn" class="install-app-fab"><img src="https://i.ibb.co/LXGCnxt6/logobpd.jpg?v=20261208-2" alt=""><span>Pasang Aplikasi</span></button>
 <div id="appView" class="appView hidden">
-<header><button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Buka navigasi" aria-expanded="false" style="display:none">☰</button><div class="brand"><img src="https://i.ibb.co/LXGCnxt6/logobpd.jpg?v=20261208-2" alt=""><div><b>SIP-BPD DESA PEGANDEKAN</b><small>Kecamatan Kemangkon · Kabupaten Purbalingga</small></div></div><div class="userbar"><button type="button" id="installAppBtn" class="ghost" hidden>＋ Pasang</button><span id="who"></span><button class="ghost" id="logoutBtn">Keluar</button></div></header>
+<header><button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Buka navigasi" aria-expanded="false" style="display:none">☰</button><div class="brand"><img src="https://i.ibb.co/LXGCnxt6/logobpd.jpg?v=20261208-2" alt=""><div><b>SIP-BPD DESA PEGANDEKAN</b><small>Kecamatan Kemangkon · Kabupaten Purbalingga</small></div></div><div class="userbar"><span id="who"></span><button class="ghost" id="logoutBtn">Keluar</button></div></header>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div><div class="layout"><aside id="sidebar"><button data-home class="active"><span class="nav-icon"></span><span>Ringkasan</span></button><button id="letterNav" class="ghost"><span class="nav-icon"></span><span>Generator Surat</span></button><button id="documentNav" class="ghost"><span class="nav-icon"></span><span>Arsip Dokumen</span></button><h3>Buku Administrasi</h3><div id="bookNav"></div><h3>Modul BPD</h3><div id="moduleNav"></div><h3>Akun</h3><button id="passwordNav" class="ghost"><span class="nav-icon"></span><span>Ganti Password</span></button></aside><main id="content"><h2>Dashboard SIP-BPD</h2></main></div>
 </div>
 <script>
@@ -183,9 +184,15 @@ function toggleMobileNav(){const opened=mobileSidebar.classList.toggle("open");s
 mobileMenuBtn.addEventListener("click",toggleMobileNav);sidebarBackdrop.addEventListener("click",closeMobileNav);
 $("sidebar").addEventListener("click",e=>{if(e.target.closest("button"))closeMobileNav()});
 let sipInstallPrompt=null;const installAppBtn=$("installAppBtn");
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();sipInstallPrompt=e;installAppBtn.hidden=false});
-installAppBtn.addEventListener("click",async()=>{if(!sipInstallPrompt)return;sipInstallPrompt.prompt();await sipInstallPrompt.userChoice;sipInstallPrompt=null;installAppBtn.hidden=true});
-window.addEventListener("appinstalled",()=>{installAppBtn.hidden=true});
+function sipStandalone(){return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true}
+function sipUpdateInstall(){if(sipStandalone()){installAppBtn.querySelector("span").textContent="Aplikasi Terpasang";installAppBtn.disabled=true}}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();sipInstallPrompt=e});
+installAppBtn.addEventListener("click",async()=>{
+ if(sipStandalone())return;
+ if(sipInstallPrompt){sipInstallPrompt.prompt();await sipInstallPrompt.userChoice;sipInstallPrompt=null;sipUpdateInstall();return}
+ alert("Untuk memasang SIP-BPD:\\n• Android/Chrome: buka menu ⋮ lalu pilih 'Instal aplikasi' atau 'Tambahkan ke layar utama'.\\n• iPhone/iPad: buka melalui Safari, tekan Bagikan, lalu pilih 'Add to Home Screen'.\\n• Komputer: gunakan ikon instal di sisi kanan kolom alamat browser jika tersedia.");
+});
+window.addEventListener("appinstalled",sipUpdateInstall);sipUpdateInstall();
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(e=>console.warn("PWA service worker:",e)));
 
 $("logoutBtn").addEventListener("click",async()=>{try{await api("logout",{token:TOKEN})}catch(e){}TOKEN="";USER=null;location.reload()});
