@@ -16,7 +16,7 @@ export default {
 
       try {
         const body = await request.text();
-        if (body.length > 1000000) {
+        if (body.length > 30000000) {
           return Response.json({ ok: false, error: "Permintaan terlalu besar." }, { status: 413 });
         }
 
