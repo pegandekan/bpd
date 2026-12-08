@@ -2,45 +2,16 @@
  * SIP-BPD Desa Pegandekan
  * Cloudflare Worker entry point.
  *
- * Cloudflare is used as the public entry point. The actual application
- * remains hosted by Google Apps Script because the current frontend
- * depends on google.script.run.
- *
- * SIP_BPD_GAS_URL can override the default deployment URL in Cloudflare.
+ * Serve the independent website from ./public.
+ * Google Apps Script remains a backend service and must not receive
+ * browser navigation through an HTTP redirect.
  */
 export default {
   async fetch(request, env) {
-    const destination = (env.SIP_BPD_GAS_URL || "https://script.google.com/macros/s/AKfycbzGZjVpjup6wBHYJPlHt4z4GHMKNKfIcyEGeZguRinq7Tsf71T0pqF8XdK-dpX5OgI65Q/exec").trim();
-
-    if (!destination) {
-      return env.ASSETS.fetch(request);
-    }
-
-    let target;
-    try {
-      target = new URL(destination);
-    } catch {
-      return new Response("Konfigurasi SIP_BPD_GAS_URL tidak valid.", {
-        status: 500,
-        headers: { "content-type": "text/plain; charset=utf-8" }
-      });
-    }
-
-    if (
-      target.protocol !== "https:" ||
-      target.hostname !== "script.google.com" ||
-      !target.pathname.includes("/macros/s/") ||
-      !target.pathname.endsWith("/exec")
-    ) {
-      return new Response(
-        "SIP_BPD_GAS_URL harus berupa URL Web App Google Apps Script yang berakhiran /exec.",
-        {
-          status: 500,
-          headers: { "content-type": "text/plain; charset=utf-8" }
-        }
-      );
-    }
-
-    return Response.redirect(target.toString(), 302);
+    // Keep the visitor on bpd.pegandekan.my.id.
+    // Static pages, CSS, JavaScript, images and favicon are served by
+    // Cloudflare Assets. Backend API proxying can be added separately
+    // after the Apps Script HTTP API endpoint is implemented.
+    return env.ASSETS.fetch(request);
   }
 };
