@@ -483,9 +483,10 @@ function moduleInfo_(name) {
 
 function canRead_(user, moduleName) {
   if (moduleName === 'Publikasi') return ['Admin BPD', 'Ketua BPD', 'Anggota BPD'].includes(user.role);
-  if (moduleName === 'Pengguna' || moduleName === 'Buku5' || moduleName === 'Buku7') {
+  if (moduleName === 'Pengguna' || moduleName === 'Buku5') {
     return ['Admin BPD', 'Ketua BPD'].includes(user.role);
   }
+  if (moduleName === 'Buku7') return ['Admin BPD', 'Ketua BPD', 'Anggota BPD'].includes(user.role);
 
   if (BOOKS[moduleName] || MODULE_FIELDS[moduleName]) {
     return ['Admin BPD', 'Ketua BPD', 'Anggota BPD'].includes(user.role);
