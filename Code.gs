@@ -88,6 +88,18 @@ function doPost(e) {
       case 'getPublications':
         data = apiPublicationsPublic();
         break;
+      case 'saveSettings':
+        data = apiSaveSettings(p.token, p.settings || {});
+        break;
+      case 'adminUsers':
+        data = apiAdminUsers(p.token);
+        break;
+      case 'updateUser':
+        data = apiUpdateUser(p.token, p.data || {});
+        break;
+      case 'resetUserPassword':
+        data = apiResetUserPassword(p.token, p.userId, p.password);
+        break;
       case 'submitPublicAspirasi':
         data = apiSubmitPublicAspirasi(p || {});
         break;
@@ -943,6 +955,94 @@ function getConfig_() {
   });
 
   return result;
+}
+
+const ADMIN_SETTING_KEYS = [
+  'nama_aplikasi','nama_bpd','desa','dusun','kecamatan','kabupaten','provinsi',
+  'alamat','telepon','email','website','logo_url','kode_surat',
+  'ketua_bpd','sekretaris_bpd','periode_bpd','deskripsi_wilayah','luas_wilayah',
+  'jumlah_dusun','jumlah_rw','jumlah_rt','batas_utara','batas_selatan',
+  'batas_timur','batas_barat'
+];
+
+function requireAdmin_(token) {
+  const user = session_(token);
+  if (user.role !== 'Admin BPD') throw new Error('Hanya Admin BPD yang dapat mengakses pengaturan sistem.');
+  return user;
+}
+
+function apiSaveSettings(token, settings) {
+  const user = requireAdmin_(token);
+  if (!settings || typeof settings !== 'object' || Array.isArray(settings)) throw new Error('Data pengaturan tidak valid.');
+  const sh = sheet_('Pengaturan');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  let changed = 0;
+  try {
+    const rows = sh.getLastRow() > 1 ? sh.getRange(2,1,sh.getLastRow()-1,2).getValues() : [];
+    const rowByKey = {};
+    rows.forEach(function(row,i){ if(row[0]) rowByKey[String(row[0])] = i + 2; });
+    ADMIN_SETTING_KEYS.forEach(function(key) {
+      if (!Object.prototype.hasOwnProperty.call(settings,key)) return;
+      let value = clean_(settings[key], key === 'deskripsi_wilayah' ? 3000 : 500);
+      if (key === 'logo_url' && value && !/^https:\/\//i.test(value)) throw new Error('URL logo harus menggunakan HTTPS.');
+      if (key === 'website' && value && !/^https:\/\//i.test(value)) throw new Error('Website harus menggunakan HTTPS.');
+      if (key === 'email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) throw new Error('Format email tidak valid.');
+      if (rowByKey[key]) sh.getRange(rowByKey[key],2).setValue(value);
+      else sh.appendRow([key,value]);
+      changed++;
+    });
+  } finally { lock.releaseLock(); }
+  audit_(user,'UPDATE','Pengaturan','',changed+' pengaturan website diperbarui');
+  return {ok:true,changed:changed,config:getConfig_()};
+}
+
+function apiAdminUsers(token) {
+  requireAdmin_(token);
+  const sh = sheet_('Pengguna');
+  const rows = sh.getLastRow() > 1 ? sh.getRange(2,1,sh.getLastRow()-1,8).getValues() : [];
+  return rows.map(function(r){ return {
+    id:String(r[0]), nama:String(r[1]), username:String(r[2]),
+    role:String(r[5]), aktif:r[6]===true || String(r[6]).toUpperCase()==='TRUE',
+    dibuatPada:r[7] instanceof Date ? Utilities.formatDate(r[7],APP.TZ,'yyyy-MM-dd') : String(r[7]||'')
+  };});
+}
+
+function apiUpdateUser(token, data) {
+  const actor = requireAdmin_(token);
+  const id = clean_(data && data.id,100);
+  const name = clean_(data && data.nama,120);
+  const role = clean_(data && data.role,50);
+  const active = data && data.aktif === true;
+  if (!id || !name || !ROLES.includes(role)) throw new Error('Data pengguna tidak valid.');
+  if (id === actor.id && !active) throw new Error('Akun admin yang sedang digunakan tidak dapat dinonaktifkan.');
+  const sh = sheet_('Pengguna'), rows = sh.getDataRange().getValues();
+  for (let i=1;i<rows.length;i++) {
+    if(String(rows[i][0])!==id) continue;
+    sh.getRange(i+1,2).setValue(name);
+    sh.getRange(i+1,6,1,2).setValues([[role,active]]);
+    audit_(actor,'UPDATE','Pengguna',id,'Profil/role/status pengguna diperbarui');
+    return {ok:true};
+  }
+  throw new Error('Pengguna tidak ditemukan.');
+}
+
+function apiResetUserPassword(token, userId, password) {
+  const actor = requireAdmin_(token);
+  userId = clean_(userId,100);
+  password = String(password || '');
+  if (!userId || password.length < 12) throw new Error('Password sementara minimal 12 karakter.');
+  if (userId === actor.id) throw new Error('Gunakan menu Ganti Password untuk akun sendiri.');
+  const sh = sheet_('Pengguna'), rows = sh.getDataRange().getValues();
+  for (let i=1;i<rows.length;i++) {
+    if(String(rows[i][0])!==userId) continue;
+    const salt = Utilities.getUuid()+Utilities.getUuid();
+    sh.getRange(i+1,4,1,2).setValues([[passwordHash_(password,salt),salt]]);
+    PropertiesService.getScriptProperties().setProperty('SIP_BPD_FORCE_PASSWORD_CHANGE_'+userId,'true');
+    audit_(actor,'RESET_PASSWORD','Pengguna',userId,'Password direset oleh administrator; wajib diganti saat login');
+    return {ok:true};
+  }
+  throw new Error('Pengguna tidak ditemukan.');
 }
 
 function audit_(user, action, moduleName, recordId, detail) {
