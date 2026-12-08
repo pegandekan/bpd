@@ -15,29 +15,27 @@ Paket aplikasi SIP-BPD berbasis Google Sheets + Google Apps Script, dengan Cloud
 - `releases/v1.2/`: paket versi sebelumnya.
 - `releases/v1.3/`: paket dengan pembuatan password admin awal otomatis dan fitur ganti password.
 
-## Instalasi Google Apps Script
+## Pembaruan backend Apps Script yang sudah digunakan
 
-1. Buat Google Sheets baru bernama **Database SIP-BPD Desa Pegandekan**.
-2. Dari spreadsheet, buka **Extensions > Apps Script**.
-3. Salin isi `Code.gs` ke file Code.gs di editor.
-4. Buat file HTML bernama persis `Index`, `Styles`, dan `Client`, lalu salin isi file HTML dari repositori. Jangan menambahkan ekstensi .html pada nama file di editor Apps Script.
-5. Pastikan manifest `appsscript.json` menggunakan zona waktu Asia/Jakarta dan runtime V8.
-6. Simpan proyek. Pilih fungsi `setupSystem`, jalankan, dan berikan izin. Fungsi ini membuat sheet inti dan 15 buku administrasi.
-7. Jalankan `setupAdminAwal` satu kali untuk membuat admin awal otomatis. Buka **Executions / Log eksekusi** dan salin password sementara yang ditampilkan. Username admin adalah `admin`. Password tidak disimpan sebagai teks biasa.
-8. Pada login pertama, aplikasi mewajibkan admin mengganti password sementara sebelum dapat memakai dashboard. Password baru minimal 12 karakter. Password baru minimal 12 karakter dan harus dikonfirmasi.
-9. Jalankan `systemHealthCheck` dan pastikan hasil `ok: true`.
-10. Pilih **Deploy > New deployment > Web app**. Untuk pengujian internal, gunakan **Execute as: Me** dan batasi **Who has access** sesuai kebijakan organisasi.
-11. Salin URL Web App yang berakhiran `/exec`.
+1. Buka proyek Apps Script yang terhubung ke Google Sheets SIP-BPD yang sekarang. **Jangan membuat spreadsheet baru dan jangan menjalankan setup ulang** jika data lama sudah ada.
+2. Ganti isi file `Code.gs` dengan versi terbaru dari repositori ini. Fungsi `doPost(e)` menambahkan API JSON untuk Worker; data tetap disimpan di Google Sheets.
+3. Simpan proyek dan pastikan tidak ada kesalahan sintaks.
+4. Pilih **Deploy > Manage deployments > Edit** pada deployment Web App yang URL-nya dipakai di `GAS_URL`.
+5. Pada Version, pilih **New version**, lalu deploy. Pertahankan URL Web App yang sama bila deployment tersebut diedit.
+6. Untuk dipanggil Worker, Web App perlu disetel **Execute as: Me** dan **Who has access: Anyone**. Artinya endpoint dapat dijangkau dari internet; operasi data tetap memerlukan login dan token sesi SIP-BPD. Jangan membagikan token, password, atau spreadsheet kepada pihak lain.
+7. Jika URL `/exec` berubah, perbarui nilai `GAS_URL` di `wrangler.jsonc`.
+
+Untuk pemasangan baru, buat Google Sheets baru, salin `Code.gs`, lalu jalankan `setupSystem()` satu kali dan `setupAdminAwal()` satu kali. Jangan jalankan `setupAdminAwal()` pada database yang sudah memiliki akun.
 
 ## Hubungkan Cloudflare dan subdomain SIP-BPD
 
-1. Pastikan zone induk `pegandekan.my.id` sudah ditambahkan ke Cloudflare dan berstatus **Active**.
-2. Pastikan nameserver di registrar sama persis dengan nameserver yang diberikan Cloudflare.
-3. Periksa DNS record untuk hostname `bpd`. Selesaikan hanya konflik pada `bpd.pegandekan.my.id`; jangan mengubah record domain akar `pegandekan.my.id` yang digunakan portal utama atau record email (MX/TXT).
-4. Deploy Worker dari root repositori dengan `npx wrangler deploy`. File `wrangler.jsonc` mengatur Custom Domain `bpd.pegandekan.my.id`.
-5. Pastikan deployment Worker terbaru selesai, lalu uji `https://bpd.pegandekan.my.id`.
+1. Pastikan zone induk `pegandekan.my.id` aktif di Cloudflare.
+2. Pastikan konfigurasi Custom Domain `bpd.pegandekan.my.id` tetap terpasang pada Worker `sip-bpd-pegandekan`.
+3. Periksa DNS hanya untuk hostname `bpd`; jangan mengubah record domain akar atau record email.
+4. Setelah perubahan GitHub, deploy ulang Worker dari root repositori dengan `npx wrangler deploy`.
+5. Uji beranda `https://bpd.pegandekan.my.id`, lalu buka `https://bpd.pegandekan.my.id/app.html` untuk login dashboard.
 
-Worker menyajikan website dari folder `public`, menyediakan endpoint `/api` pada domain yang sama, lalu meneruskan POST JSON ke Apps Script. Pengunjung tetap berada di `bpd.pegandekan.my.id`; tidak ada iframe atau pengalihan halaman ke Google Apps Script. Nilai `GAS_URL` di `wrangler.jsonc` harus menunjuk ke deployment Web App terbaru. Domain akar `pegandekan.my.id` tetap untuk portal utama desa.
+Worker menyajikan website dari folder `public`, menyediakan endpoint `/api` pada domain yang sama, lalu meneruskan POST JSON ke Apps Script. Pengunjung tetap berada di domain SIP-BPD; tidak menggunakan iframe dan tidak diarahkan ke halaman Google Apps Script. Nilai `GAS_URL` harus menunjuk ke deployment Web App terbaru.
 
 ## Opsi sinkronisasi menggunakan clasp
 
@@ -53,11 +51,11 @@ Jangan commit `.clasp.json` yang berisi ID proyek pribadi ke repositori publik. 
 
 ## Catatan keamanan dan kesiapan
 
-- Jangan menaruh password atau token sesi di konfigurasi Cloudflare.
-- Batasi akses Web App untuk data administrasi internal. Jangan pilih akses publik tanpa audit keamanan.
-- Jalankan pengujian login, hak akses setiap role, tambah, ubah, hapus, pencarian, cetak, dan ekspor sebelum memasukkan data resmi.
-- Kode belum dapat diuji pada akun Google pemilik karena spreadsheet dan proyek Apps Script pengguna belum disediakan/ditautkan.
-- Versi 1.2 merupakan paket konfigurasi dan deployment; bukan klaim bahwa aplikasi telah live atau bahwa migrasi backend ke Cloudflare telah selesai.
+- Jangan menyimpan password pengguna atau token sesi di konfigurasi Cloudflare maupun GitHub.
+- Web App dengan akses **Anyone** dapat menerima permintaan dari internet. Gunakan hanya untuk endpoint API ini, jangan menaruh data rahasia pada respons publik, dan pastikan seluruh operasi selain login memerlukan token sesi.
+- Google Sheets tetap harus privat; jangan mengubah izin berbagi spreadsheet menjadi publik.
+- Sebelum penggunaan resmi, uji login, kewajiban ganti password pertama, hak akses Admin BPD/Ketua BPD/Anggota BPD, tambah, ubah, hapus, dan pencarian.
+- Kode dan konfigurasi di GitHub belum membuktikan bahwa deployment Apps Script atau Cloudflare di akun pemilik sudah diperbarui. Lakukan langkah deployment di atas dan uji langsung pada domain.
 
 ## Versi
 - 1.4 — halaman publik difokuskan pada informasi BPD dan informasi umum desa; peran aplikasi dibatasi untuk Admin BPD, Ketua BPD, dan Anggota BPD.\n- 1.3 — password admin awal dibuat acak dan hanya ditampilkan satu kali; fitur ganti password ditambahkan ke antarmuka.
