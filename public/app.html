@@ -269,16 +269,17 @@ async function showDocumentArchive(){
  await history();
 }
 
+function normalizeMemberPhotoUrl(value){const url=String(value||"").trim();if(!/^https:\/\//i.test(url))return "";const match=url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^#]*id=|thumbnail\?[^#]*id=)([A-Za-z0-9_-]+)/i);return match?"https://drive.google.com/thumbnail?id="+match[1]+"&sz=w800":url;}
 function memberProfilesMarkup(d){
  const ix={};d.headers.forEach((h,i)=>ix[h]=i);
  const val=(r,key)=>String(r.values[ix[key]]||"");
  if(!d.rows.length)return '<div class="empty">Belum ada profil anggota BPD. Gunakan tombol Tambah Profil Anggota untuk mulai mengisi data.</div>';
  return '<div class="member-profile-grid">'+d.rows.map(r=>{
   const name=val(r,"Nama Lengkap")||"Anggota BPD";
-  const photo=val(r,"Foto Profil URL");
+  const photo=normalizeMemberPhotoUrl(val(r,"Foto Profil URL"));
   const status=val(r,"Status Keanggotaan")||"Aktif";
   const info=[["Wilayah / Dusun",val(r,"Wilayah/Dusun")],["Jenis Kelamin",val(r,"Jenis Kelamin")],["Tempat, Tanggal Lahir",val(r,"Tempat, Tanggal Lahir")],["Pendidikan",val(r,"Pendidikan Terakhir")],["Bidang / Komisi",val(r,"Bidang/Komisi")],["Periode",val(r,"Periode Jabatan")],["WhatsApp",val(r,"Nomor HP/WhatsApp")],["Email",val(r,"Email")],["Alamat",val(r,"Alamat Domisili")],["Agama",val(r,"Agama")],["Nomor & Tanggal SK",val(r,"No. & Tgl. SK Pengangkatan")]];
-  return '<article class="member-profile-card"><div class="member-profile-head">'+(photo?'<img class="member-photo" src="'+esc(photo)+'" alt="Foto '+esc(name)+'">':'<div class="member-photo member-photo-empty">👤</div>')+'<div class="member-profile-title"><h3>'+esc(name)+'</h3><strong>'+esc(val(r,"Jabatan")||"Anggota BPD")+'</strong><span class="member-status '+(status==="Aktif"?"active":"inactive")+'">'+esc(status)+'</span></div></div><dl>'+info.filter(x=>x[1]).map(x=>'<div><dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>').join("")+'</dl><div class="member-card-actions">'+(d.canWrite?'<button class="ghost" data-edit="'+esc(r.id)+'">Ubah Profil</button>':"")+(d.canDelete?'<button class="danger" data-delete="'+esc(r.id)+'">Hapus</button>':"")+'</div></article>';
+  return '<article class="member-profile-card"><div class="member-profile-head">'+(photo?'<img class="member-photo" src="'+esc(photo)+'" alt="Foto '+esc(name)+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><div class="member-photo member-photo-empty" style="display:none">👤</div>':'<div class="member-photo member-photo-empty">👤</div>')+'<div class="member-profile-title"><h3>'+esc(name)+'</h3><strong>'+esc(val(r,"Jabatan")||"Anggota BPD")+'</strong><span class="member-status '+(status==="Aktif"?"active":"inactive")+'">'+esc(status)+'</span></div></div><dl>'+info.filter(x=>x[1]).map(x=>'<div><dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>').join("")+'</dl><div class="member-card-actions">'+(d.canWrite?'<button class="ghost" data-edit="'+esc(r.id)+'">Ubah Profil</button>':"")+(d.canDelete?'<button class="danger" data-delete="'+esc(r.id)+'">Hapus</button>':"")+'</div></article>';
  }).join("")+'</div>';
 }
 async function openModule(mod,query=""){
