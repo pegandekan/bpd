@@ -65,6 +65,71 @@ function doGet() {
 }
 
 /**
+ * API HTTP untuk website Cloudflare.
+ * Semua operasi tetap melewati fungsi autentikasi dan hak akses di bawah.
+ * Worker hanya meneruskan POST JSON ke Web App ini.
+ */
+function doPost(e) {
+  try {
+    const raw = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
+    if (raw.length > 1000000) throw new Error('Permintaan terlalu besar.');
+    const request = JSON.parse(raw);
+    if (!request || typeof request !== 'object' || Array.isArray(request)) {
+      throw new Error('Format permintaan tidak valid.');
+    }
+
+    const action = String(request.action || '');
+    const p = request.payload || {};
+    let data;
+
+    switch (action) {
+      case 'login':
+        data = login(p.username, p.password);
+        break;
+      case 'bootstrap':
+        data = apiBootstrap(p.token);
+        break;
+      case 'dashboard':
+        data = apiDashboard(p.token);
+        break;
+      case 'list':
+        data = apiList(p.token, p.module, p.search || '');
+        break;
+      case 'save':
+        data = apiSave(p.token, p.module, p.data || {});
+        break;
+      case 'delete':
+        data = apiDelete(p.token, p.module, p.id);
+        break;
+      case 'createUser':
+        data = apiCreateUser(p.token, p.data || {});
+        break;
+      case 'changePassword':
+        data = changePassword(p.token, p.currentPassword, p.newPassword);
+        break;
+      case 'logout':
+        data = logout(p.token);
+        break;
+      default:
+        throw new Error('Aksi API tidak dikenal.');
+    }
+
+    return jsonResponse_({ ok: true, data: data });
+  } catch (error) {
+    return jsonResponse_({
+      ok: false,
+      error: error && error.message ? error.message : 'Terjadi kesalahan pada server.'
+    });
+  }
+}
+
+function jsonResponse_(value) {
+  return ContentService
+    .createTextOutput(JSON.stringify(value))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+/**
  * Mengambil isi file HTML sebagai teks mentah.
  * Ini mencegah parser HTML memproses tag HTML yang berada di dalam
  * template string JavaScript pada Client.html.
@@ -217,6 +282,7 @@ function login(username, password) {
       username: String(row[2]),
       role: String(row[5])
     };
+    if (!ROLES.includes(user.role)) break;
 
     const token = Utilities.getUuid() + Utilities.getUuid();
     CacheService.getScriptCache().put('sipbpd_' + token, JSON.stringify(user), APP.SESSION_TTL);
@@ -558,6 +624,7 @@ function apiDelete(token, moduleName, id) {
   const user = session_(token);
   const info = moduleInfo_(String(moduleName));
 
+  if (!canRead_(user, info.name)) throw new Error('Anda tidak memiliki akses ke modul ini.');
   if (!canDelete_(user)) throw new Error('Hanya Admin/Ketua BPD yang dapat menghapus data.');
 
   id = clean_(id, 100);
