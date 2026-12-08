@@ -9,6 +9,9 @@
       "custom_domain": true
     }
   ],
+  "vars": {
+    "GAS_URL": "https://script.google.com/macros/s/AKfycbzGZjVpjup6wBHYJPlHt4z4GHMKNKfIcyEGeZguRinq7Tsf71T0pqF8XdK-dpX5OgI65Q/exec"
+  },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
