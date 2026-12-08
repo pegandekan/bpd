@@ -16,7 +16,7 @@ const APP = Object.freeze({
   SPREADSHEET_KEY: 'SIP_BPD_SPREADSHEET_ID'
 });
 
-const ROLES = ['Admin BPD', 'Ketua BPD', 'Anggota BPD', 'Pemerintah Desa', 'Masyarakat'];
+const ROLES = ['Admin BPD', 'Ketua BPD', 'Anggota BPD'];
 
 const CORE = {
   Pengaturan: ['Key', 'Value'],
@@ -357,7 +357,7 @@ function canRead_(user, moduleName) {
   }
 
   if (BOOKS[moduleName] || MODULE_FIELDS[moduleName]) {
-    return ['Admin BPD', 'Ketua BPD', 'Anggota BPD', 'Pemerintah Desa'].includes(user.role);
+    return ['Admin BPD', 'Ketua BPD', 'Anggota BPD'].includes(user.role);
   }
 
   return false;
