@@ -265,6 +265,13 @@ function login(username, password) {
 
   if (!username || !password) throw new Error('Username dan password wajib diisi.');
 
+  const attemptCache = CacheService.getScriptCache();
+  const attemptKey = loginAttemptKey_(username);
+  const failedAttempts = Number(attemptCache.get(attemptKey) || 0);
+  if (failedAttempts >= 8) {
+    throw new Error('Terlalu banyak percobaan login. Coba kembali sekitar 15 menit lagi.');
+  }
+
   const rows = sheet_('Pengguna').getDataRange().getValues();
 
   for (let i = 1; i < rows.length; i++) {
@@ -284,6 +291,7 @@ function login(username, password) {
     };
     if (!ROLES.includes(user.role)) break;
 
+    attemptCache.remove(attemptKey);
     const token = Utilities.getUuid() + Utilities.getUuid();
     CacheService.getScriptCache().put('sipbpd_' + token, JSON.stringify(user), APP.SESSION_TTL);
     audit_(user, 'LOGIN', 'Sistem', '', 'Login berhasil');
@@ -293,7 +301,13 @@ function login(username, password) {
     return { token: token, user: user, mustChangePassword: mustChangePassword };
   }
 
+  attemptCache.put(attemptKey, String(failedAttempts + 1), 900);
   throw new Error('Username/password salah atau akun tidak aktif.');
+}
+
+function loginAttemptKey_(username) {
+  const digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, username, Utilities.Charset.UTF_8);
+  return 'sipbpd_login_fail_' + Utilities.base64EncodeWebSafe(digest);
 }
 
 function logout(token) {
