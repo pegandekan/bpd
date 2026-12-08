@@ -26,6 +26,7 @@ const CORE = {
   TindakLanjut: ['ID', 'Tanggal', 'Sumber', 'Uraian', 'PenanggungJawab', 'TargetSelesai', 'Status', 'Catatan', 'DibuatOleh', 'DibuatPada'],
   Pengawasan: ['ID', 'Tanggal', 'Bidang', 'ObjekPengawasan', 'Temuan', 'Rekomendasi', 'TanggapanPemdes', 'Status', 'DibuatOleh', 'DibuatPada'],
   Dokumen: ['ID', 'Tanggal', 'Kategori', 'NomorDokumen', 'Judul', 'URL', 'Keterangan', 'DibuatOleh', 'DibuatPada'],
+  Publikasi: ['ID', 'Tanggal', 'Kategori', 'Judul', 'Ringkasan', 'Isi', 'GambarURL', 'LinkURL', 'StatusPublikasi', 'DibuatOleh', 'DibuatPada'],
   AuditLog: ['Waktu', 'UserID', 'Nama', 'Aksi', 'Modul', 'RecordID', 'Detail']
 };
 
@@ -52,7 +53,8 @@ const MODULE_FIELDS = {
   Rapat: [['Tanggal','date'],['Jenis','text'],['Agenda','textarea'],['Tempat','text'],['Pimpinan','text'],['Peserta','textarea'],['Hasil','textarea'],['Status','text']],
   TindakLanjut: [['Tanggal','date'],['Sumber','text'],['Uraian','textarea'],['PenanggungJawab','text'],['TargetSelesai','date'],['Status','select',['Belum Diproses','Dalam Proses','Selesai','Tertunda']],['Catatan','textarea']],
   Pengawasan: [['Tanggal','date'],['Bidang','text'],['ObjekPengawasan','text'],['Temuan','textarea'],['Rekomendasi','textarea'],['TanggapanPemdes','textarea'],['Status','text']],
-  Dokumen: [['Tanggal','date'],['Kategori','text'],['NomorDokumen','text'],['Judul','text'],['URL','url'],['Keterangan','textarea']]
+  Dokumen: [['Tanggal','date'],['Kategori','text'],['NomorDokumen','text'],['Judul','text'],['URL','url'],['Keterangan','textarea']],
+  Publikasi: [['Tanggal','date'],['Kategori','select',['Berita','Kegiatan BPD','Kegiatan Desa','Pengumuman','Peraturan/Keputusan','Informasi Lainnya']],['Judul','text'],['Ringkasan','textarea'],['Isi','textarea'],['GambarURL','url'],['LinkURL','url'],['StatusPublikasi','select',['Draft','Terbit']]]
 };
 
 /* ========================= WEB APP ========================= */
@@ -83,6 +85,9 @@ function doPost(e) {
     let data;
 
     switch (action) {
+      case 'getPublications':
+        data = apiPublicationsPublic();
+        break;
       case 'login':
         data = login(p.username, p.password);
         break;
@@ -438,6 +443,7 @@ function moduleInfo_(name) {
 /* ========================= HAK AKSES ========================= */
 
 function canRead_(user, moduleName) {
+  if (moduleName === 'Publikasi') return ['Admin BPD', 'Ketua BPD', 'Anggota BPD'].includes(user.role);
   if (moduleName === 'Pengguna' || moduleName === 'Buku5' || moduleName === 'Buku7') {
     return ['Admin BPD', 'Ketua BPD'].includes(user.role);
   }
@@ -450,6 +456,7 @@ function canRead_(user, moduleName) {
 }
 
 function canWrite_(user, moduleName) {
+  if (moduleName === 'Publikasi') return ['Admin BPD', 'Ketua BPD'].includes(user.role);
   if (moduleName === 'Pengguna' || moduleName === 'Buku5' || moduleName === 'Buku7') {
     return ['Admin BPD', 'Ketua BPD'].includes(user.role);
   }
@@ -490,6 +497,39 @@ function apiBootstrap(token) {
         return { id: key, title: key, fields: fieldObjects_(MODULE_FIELDS[key]) };
       })
   };
+}
+
+
+/**
+ * Data publik untuk halaman depan. Hanya artikel berstatus Terbit yang dapat dibaca umum.
+ */
+function apiPublicationsPublic() {
+  const sh = sheet_('Publikasi');
+  const last = sh.getLastRow();
+  if (last < 2) return { items: [] };
+  const values = sh.getRange(2, 1, last - 1, 11).getDisplayValues();
+  const items = values.filter(function (r) {
+    return String(r[8] || '').trim().toLowerCase() === 'terbit' && r[3];
+  }).map(function (r) {
+    return {
+      date: r[1], category: r[2], title: r[3], summary: r[4],
+      body: r[5], image: /^https:\/\//i.test(r[6]) ? r[6] : '',
+      link: /^https:\/\//i.test(r[7]) ? r[7] : ''
+    };
+  }).reverse().slice(0, 30);
+  return { items: items };
+}
+
+/**
+ * Jalankan satu kali untuk membuat sheet Publikasi tanpa mengubah sheet/data lama.
+ * Tidak menjalankan setupSystem() dan tidak menyentuh akun maupun data yang sudah ada.
+ */
+function setupPublicationSheet() {
+  const id = PropertiesService.getScriptProperties().getProperty(APP.SPREADSHEET_KEY);
+  if (!id) throw new Error('Spreadsheet belum terhubung. Pastikan SIP-BPD sudah terpasang.');
+  const ss = SpreadsheetApp.openById(id);
+  ensureSheet_(ss, 'Publikasi', CORE.Publikasi);
+  return 'Sheet Publikasi siap digunakan. Data lama tidak diubah.';
 }
 
 function apiDashboard(token) {
