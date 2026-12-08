@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123e70">
+<link rel="icon" href="https://i.ibb.co/LXGCnxt6/logobpd.jpg?v=20261208-2"><title>Form Aspirasi | BPD Desa Pegandekan</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#1b2b3d;background:#f2f6fb;--navy:#10365f;--blue:#15558c;--line:#dce5ee;--muted:#64758a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#eaf2f9,#f7f9fc 45%)}a{color:inherit;text-decoration:none}.top{background:#0c2d50;color:#dce9f6;padding:9px 18px;text-align:center;font-size:11px;letter-spacing:.4px}.wrap{width:min(760px,calc(100% - 30px));margin:34px auto}.brand{display:flex;align-items:center;gap:12px;margin:0 0 20px}.brand img{width:54px;height:54px;object-fit:contain;border-radius:50%;background:#fff;padding:4px}.brand b{display:block;color:var(--navy);font-size:16px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,5vw,34px);box-shadow:0 16px 45px #123e7012}.kicker{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue)}h1{font-size:clamp(25px,5vw,34px);line-height:1.2;color:var(--navy);margin:8px 0 10px}.intro{font-size:13px;line-height:1.65;color:var(--muted);margin:0 0 23px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.field{margin-bottom:14px}.full{grid-column:1/-1}label{display:block;font-size:12px;font-weight:750;color:#344b63;margin-bottom:6px}input,select,textarea{display:block;width:100%;border:1px solid #cbd7e3;border-radius:9px;background:#fff;padding:12px;color:#18263b;font:inherit;font-size:13px}textarea{min-height:150px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #9bc5e7;border-color:#397db2}.hint{font-size:11px;color:#78889a;margin-top:5px}.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px}button{border:0;border-radius:9px;background:var(--blue);color:#fff;padding:12px 20px;font:750 13px inherit;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.back{font-size:12px;color:var(--blue);font-weight:700}.status{font-size:12px;line-height:1.5;color:#34516d;min-height:18px}.privacy{border-top:1px solid #e8eef4;margin-top:22px;padding-top:15px;font-size:11px;line-height:1.6;color:#748397}.success{padding:14px;background:#eaf7ef;border:1px solid #b9e1c6;color:#21643a;border-radius:9px;font-size:13px;margin:15px 0;display:none}.footer{text-align:center;color:#8795a5;font-size:10px;margin:18px 0}@media(max-width:560px){.wrap{margin:20px auto}.grid{grid-template-columns:1fr}.full{grid-column:auto}.brand img{width:46px;height:46px}.brand b{font-size:14px}.card{border-radius:13px}button{width:100%}.actions{gap:12px}.back{display:block;text-align:center;width:100%}}
+</style>
+</head>
+<body>
+<div class="top">BADAN PERMUSYAWARATAN DESA PEGANDEKAN · KABUPATEN PURBALINGGA</div>
+<main class="wrap">
+<a class="brand" href="/" aria-label="Kembali ke beranda"><img id="logo" src="https://i.ibb.co/LXGCnxt6/logobpd.jpg?v=20261208-2" alt="Logo BPD"><span><b id="brandName">BPD DESA PEGANDEKAN</b><small>Formulir Aspirasi Masyarakat</small></span></a>
+<section class="card">
+<div class="kicker">Ruang partisipasi masyarakat</div><h1>Sampaikan Aspirasi Anda</h1>
+<p class="intro">Silakan isi formulir berikut dengan lengkap dan jelas. Aspirasi akan diterima oleh BPD Desa Pegandekan untuk dicatat, ditelaah, dan ditindaklanjuti sesuai kewenangan.</p>
+<div class="success" id="successBox" role="status">Aspirasi berhasil dikirim. Terima kasih atas partisipasi Anda.</div>
+<form id="aspirasiForm">
+<div class="grid">
+<div class="field"><label for="nama">Nama lengkap *</label><input id="nama" name="nama" maxlength="120" autocomplete="name" required placeholder="Masukkan nama lengkap"></div>
+<div class="field"><label for="kontak">Nomor WhatsApp / kontak</label><input id="kontak" name="kontak" maxlength="80" autocomplete="tel" placeholder="Opsional"></div>
+<div class="field full"><label for="kategori">Kategori aspirasi *</label><select id="kategori" name="kategori" required><option value="">Pilih kategori aspirasi</option><option>Usulan</option><option>Pengaduan</option><option>Masukan</option><option>Pembangunan Desa</option><option>Pemerintahan Desa</option><option>Kemasyarakatan</option><option>Lainnya</option></select></div>
+<div class="field full"><label for="isi">Isi aspirasi *</label><textarea id="isi" name="isi" minlength="10" maxlength="5000" required placeholder="Jelaskan aspirasi, usulan, atau pengaduan Anda secara jelas dan santun (minimal 10 karakter)"></textarea><div class="hint">Maksimal 5.000 karakter. Hindari menyertakan kata sandi atau data pribadi yang tidak diperlukan.</div></div>
+<div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+</div>
+<div class="actions"><button type="submit" id="sendBtn">Kirim Aspirasi</button><a class="back" href="/">← Kembali ke halaman utama</a></div><p class="status" id="status" aria-live="polite"></p>
+</form>
+<div class="privacy">Kerahasiaan: nama dan kontak digunakan untuk keperluan verifikasi atau komunikasi tindak lanjut dan tidak ditampilkan pada halaman publik. Dengan mengirim formulir ini, Anda menyampaikan informasi kepada BPD Desa Pegandekan.</div>
+</section>
+<div class="footer">© <span id="year"></span> BPD Desa Pegandekan · Kecamatan Kemangkon · Kabupaten Purbalingga</div>
+</main>
+<script>
+(function(){
+const form=document.getElementById("aspirasiForm"),button=document.getElementById("sendBtn"),status=document.getElementById("status"),success=document.getElementById("successBox");
+document.getElementById("year").textContent=new Date().getFullYear();
+form.addEventListener("submit",async function(event){
+event.preventDefault();if(!form.reportValidity())return;
+const payload={};new FormData(form).forEach((v,k)=>payload[k]=String(v).trim());
+button.disabled=true;button.textContent="Mengirim...";status.textContent="Mohon tunggu, aspirasi sedang dikirim.";
+try{
+const response=await fetch("/api",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"submitPublicAspirasi",payload})});
+const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||"Aspirasi belum berhasil dikirim. Silakan coba kembali.");
+form.reset();success.style.display="block";status.textContent=(result.data&&result.data.message)||"Aspirasi berhasil dikirim.";success.scrollIntoView({behavior:"smooth",block:"nearest"});
+}catch(error){status.textContent=error.message}
+finally{button.disabled=false;button.textContent="Kirim Aspirasi"}
+});
+async function config(){try{const response=await fetch("/api",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"getPublicConfig",payload:{}})});const result=await response.json();if(!response.ok||!result.ok)return;const c=result.data||{};if(c.logo_url)document.getElementById("logo").src=c.logo_url;if(c.nama_bpd)document.getElementById("brandName").textContent=c.nama_bpd.toUpperCase();if(c.nama_aplikasi)document.title="Form Aspirasi | "+c.nama_aplikasi}catch(e){/* Gunakan identitas bawaan jika konfigurasi tidak tersedia */}}
+config();
+})();
+</script>
+</body>
+</html>
