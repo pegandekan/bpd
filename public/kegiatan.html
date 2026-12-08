@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123e70">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="description" content="Sistem Informasi Badan Permusyawaratan Desa Pegandekan, Kecamatan Kemangkon, Kabupaten Purbalingga.">
+  <link rel="icon" type="image/jpeg" href="https://i.ibb.co/LXGCnxt6/logobpd.jpg?v=20261208-2">
+  <link rel="apple-touch-icon" href="https://i.ibb.co/LXGCnxt6/logobpd.jpg?v=20261208-2">
+  <title>SIP-BPD | Desa Pegandekan</title>
+  <style>
+    :root{--navy:#10365f;--blue:#15558c;--blue2:#216da8;--pale:#edf4fa;--ink:#1b2b3d;--muted:#64758a;--line:#dce5ee;--white:#fff;--gold:#d7a94b;--shadow:0 14px 40px rgba(16,54,95,.10)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.65}a{color:inherit;text-decoration:none}.container{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topline{background:#0c2d50;color:#dce9f6;font-size:12px}.topline .container{display:flex;justify-content:space-between;gap:16px;padding:8px 0}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;min-width:230px}.brand img{width:48px;height:48px;object-fit:contain;border-radius:50%}.brand strong{display:block;color:var(--navy);font-size:17px;line-height:1.2}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.navlinks{display:flex;align-items:center;gap:25px;font-size:13px;font-weight:650;color:#41556b}.navlinks a:hover{color:var(--blue2)}.navlinks .nav-cta{padding:10px 16px;background:var(--blue);color:#fff;border-radius:8px}.menu-btn{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 11px;color:var(--navy);font-size:20px}.install-action{display:inline-flex;align-items:center;gap:8px;border:1px solid #cbd9e7;background:#fff;color:var(--navy);border-radius:9px;padding:7px 11px;font:700 12px Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer}.install-action img{width:25px;height:25px;object-fit:contain;border-radius:50%}.install-action:disabled{opacity:.65;cursor:default}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(112deg,#0d3156 0%,#15558c 62%,#2675ae 100%);color:#fff}.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;width:440px;height:440px;right:-110px;top:-210px}.hero:after{width:580px;height:580px;right:-170px;top:-270px}.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:60px;padding:78px 0 86px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#b8d5ee}.hero h1{font-size:clamp(34px,5vw,57px);line-height:1.12;letter-spacing:-1.5px;margin:15px 0 18px;max-width:700px}.hero p{max-width:650px;color:#d9e8f5;font-size:16px;margin:0 0 27px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:8px;font-weight:750;font-size:13px;border:1px solid transparent;transition:.2s}.btn-light{background:#fff;color:var(--navy)}.btn-outline{border-color:rgba(255,255,255,.55);color:#fff}.btn:hover{transform:translateY(-2px)}.hero-mark{display:grid;place-items:center;min-height:250px}.hero-mark img{width:min(235px,75%);aspect-ratio:1;object-fit:contain;background:#fff;border-radius:50%;padding:20px;box-shadow:0 20px 60px #001c3c55}
+    .quickbar{position:relative;z-index:2;margin-top:-28px}.quickgrid{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);overflow:hidden}.quickitem{padding:22px 25px;display:flex;gap:14px;align-items:center}.quickitem+ .quickitem{border-left:1px solid var(--line)}.quickicon{width:42px;height:42px;flex:0 0 42px;border-radius:11px;background:var(--pale);display:grid;place-items:center;color:var(--blue);font-size:19px}.quickitem b{display:block;color:var(--navy);font-size:14px}.quickitem span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+    section{padding:76px 0}.section-head{max-width:680px;margin-bottom:30px}.kicker{color:var(--blue2);font-size:11px;letter-spacing:1.8px;font-weight:800;text-transform:uppercase}.section-head h2{color:var(--navy);font-size:clamp(26px,3vw,36px);line-height:1.2;margin:8px 0 12px}.section-head p{color:var(--muted);margin:0}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.about-panel{background:var(--pale);padding:32px;border-radius:14px;border:1px solid #e1ebf4}.about-panel h3{margin:0 0 10px;color:var(--navy);font-size:20px}.about-panel p{margin:0;color:#53677d;font-size:14px}.about-note{margin-top:16px;padding-top:15px;border-top:1px solid #d4e1ed;color:#61758a;font-size:12px}
+    .function-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.function-card{border:1px solid var(--line);border-radius:12px;padding:24px;background:#fff;transition:.2s}.function-card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}.function-card .num{width:35px;height:35px;border-radius:9px;background:var(--pale);display:grid;place-items:center;color:var(--blue);font-weight:800;font-size:13px}.function-card h3{font-size:16px;color:var(--navy);margin:17px 0 7px}.function-card p{font-size:13px;color:var(--muted);margin:0}
+    .activities{background:#f5f8fb}.empty-state{border:1px dashed #b8c9d9;border-radius:13px;padding:30px;text-align:center;background:#fff}.empty-state strong{display:block;color:var(--navy);font-size:15px}.empty-state p{margin:5px auto 0;max-width:600px;color:var(--muted);font-size:13px}
+    .public-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.public-card{padding:23px;border:1px solid var(--line);border-radius:12px}.public-card .symbol{font-size:23px;color:var(--blue)}.public-card h3{color:var(--navy);font-size:15px;margin:12px 0 6px}.public-card p{font-size:13px;color:var(--muted);margin:0}
+    .cta{background:var(--navy);color:#fff;padding:42px;border-radius:15px;display:flex;align-items:center;justify-content:space-between;gap:30px}.cta h2{margin:0 0 7px;font-size:24px}.cta p{margin:0;color:#c9d9e8;font-size:13px}.cta .btn{white-space:nowrap}
+    footer{background:#092541;color:#c8d8e7;padding:35px 0 22px}.footer-grid{display:flex;justify-content:space-between;gap:30px}.footer-brand{display:flex;align-items:center;gap:12px}.footer-brand img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:50%;padding:4px}.footer-brand b{display:block;color:#fff}.footer-brand small{font-size:11px;color:#a9bfd3}.footer-copy{font-size:11px;color:#9eb4c9;text-align:right;align-self:end}
+    @media(max-width:850px){.navlinks{gap:14px}.hero-grid{gap:25px}.about-grid{gap:25px}}@media(max-width:700px){.install-btn[hidden]{display:none}.container{width:min(100% - 30px,560px)}.topline .container{justify-content:center;text-align:center}.topline .container span:last-child{display:none}.nav{min-height:68px}.brand{min-width:0}.brand img{width:42px;height:42px}.brand strong{font-size:15px}.brand small{font-size:10px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;padding:14px 20px 20px;border-bottom:1px solid var(--line);box-shadow:0 12px 20px #102f4d15;flex-direction:column;align-items:stretch;gap:0}.navlinks.open{display:flex}.navlinks a{padding:11px 4px}.navlinks .nav-cta{text-align:center;margin-top:7px}.hero-grid{grid-template-columns:1fr;padding:54px 0 65px;gap:24px}.hero h1{font-size:38px}.hero-mark{min-height:0;display:none}.quickgrid{grid-template-columns:1fr}.quickitem{padding:15px 19px}.quickitem+.quickitem{border-left:0;border-top:1px solid var(--line)}section{padding:58px 0}.about-grid{grid-template-columns:1fr}.function-grid,.public-grid{grid-template-columns:1fr}.cta{padding:27px;display:block}.cta .btn{margin-top:18px}.footer-grid{display:block}.footer-copy{text-align:left;margin-top:22px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  
+    /* Penyempurnaan header dan tipografi layar ponsel */
+    @media(max-width:700px){
+      .nav{gap:8px;min-height:64px}
+      .brand{flex:1;min-width:0;gap:8px}
+      .brand img{width:37px;height:37px;flex:0 0 37px}
+      .brand span{min-width:0}
+      .brand strong{font-size:13px;line-height:1.2;white-space:nowrap;letter-spacing:-.2px}
+      .brand small{font-size:9px;line-height:1.25;white-space:normal;margin-top:3px}
+      .install-action{flex:0 0 auto;gap:5px;padding:6px 8px;font-size:10px;border-radius:8px}
+      .install-action img{width:21px;height:21px}
+      .menu-btn{flex:0 0 38px;width:38px;height:36px;padding:5px;font-size:19px}
+      .navlinks{top:64px}
+      .hero h1{font-size:clamp(29px,8vw,36px);line-height:1.16;letter-spacing:-.8px}
+      .hero p{font-size:14px;line-height:1.6}
+      .eyebrow,.kicker{font-size:10px;letter-spacing:1.2px}
+      .btn{font-size:12px;padding:10px 14px}
+      .section-head h2{font-size:clamp(23px,6vw,29px);line-height:1.22}
+      .section-head p,.about-panel p{font-size:13px;line-height:1.6}
+      .quickitem b{font-size:13px}
+      .quickitem span,.function-card p,.public-card p{font-size:12px;line-height:1.55}
+      .function-card h3,.public-card h3{font-size:14px;line-height:1.35}
+      .cta h2{font-size:20px;line-height:1.25}
+      .cta p{font-size:12px;line-height:1.55}
+      .footer-brand b{font-size:13px}
+      .footer-brand small,.footer-copy{font-size:10px;line-height:1.5}
+    }
+    @media(max-width:380px){
+      .brand strong{font-size:11px}
+      .brand small{font-size:8px}
+      .install-action{padding:5px 6px;font-size:9px;gap:4px}
+      .install-action img{width:19px;height:19px}
+      .menu-btn{flex-basis:34px;width:34px}
+    }
+
+
+    .aspirasi-callout{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:30px 34px;background:linear-gradient(115deg,#10365f,#1b6098);border-radius:15px;color:#fff;box-shadow:var(--shadow)}.aspirasi-callout .kicker{color:#b9d9f2}.aspirasi-callout h2{margin:7px 0 9px;font-size:clamp(22px,3vw,30px);line-height:1.25}.aspirasi-callout p{max-width:700px;margin:0;color:#d8e7f4;font-size:13px}.aspirasi-callout .btn{flex:0 0 auto}.aspirasi-fab{position:fixed;right:22px;bottom:22px;z-index:30;display:flex;align-items:center;gap:9px;padding:13px 18px;border-radius:999px;background:#15558c;color:#fff;font-size:13px;font-weight:800;box-shadow:0 9px 28px #09254145;border:2px solid #fff}.aspirasi-fab:hover{background:#0c2d50;transform:translateY(-2px)}
+    @media(max-width:700px){.aspirasi-callout{display:block;padding:23px}.aspirasi-callout .btn{margin-top:18px}.aspirasi-fab{right:13px;bottom:14px;padding:11px 15px;font-size:12px}}
+
+    .public-member-groups{display:grid;gap:25px}.public-member-group h3{display:flex;align-items:center;gap:10px;color:var(--navy);font-size:18px;margin:0 0 14px}.public-member-group h3:before{content:"";width:5px;height:22px;border-radius:5px;background:var(--gold)}.public-member-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.public-member-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 8px 24px #10365f0b;min-width:0}.public-member-top{display:flex;align-items:center;gap:13px}.public-member-photo{width:66px;height:66px;flex:0 0 66px;border-radius:16px;object-fit:cover;background:var(--pale)}.public-member-avatar{display:grid;place-items:center;color:var(--blue);font-size:28px}.public-member-name{font-size:16px;color:var(--navy);font-weight:800;line-height:1.3}.public-member-role{font-size:12px;color:var(--blue2);font-weight:750;margin-top:4px}.public-member-tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.public-member-tag{background:#edf4fa;color:#315777;border-radius:99px;padding:5px 9px;font-size:10px;font-weight:750}.public-member-contact{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:13px}.public-member-contact a{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:750;color:var(--blue);background:#f5f8fb;padding:8px 10px;border-radius:8px;overflow-wrap:anywhere}.public-member-contact a:hover{background:#e8f1f9}.member-public-empty{grid-column:1/-1}@media(max-width:850px){.public-member-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.public-member-grid{grid-template-columns:1fr}.public-member-card{padding:17px}}
+</style>
+</head>
+<body data-page="kegiatan">
+  <div class="topline"><div class="container"><span>BADAN PERMUSYAWARATAN DESA PEGANDEKAN · KABUPATEN PURBALINGGA</span><span>Sistem Informasi Badan Permusyawaratan Desa</span></div></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#beranda" aria-label="SIP-BPD Beranda">
+        <img src="https://i.ibb.co/LXGCnxt6/logobpd.jpg?v=20261208-2" alt="Logo BPD Desa Pegandekan">
+        <span><strong>SIP-BPD PEGANDEKAN</strong><small>Badan Permusyawaratan Desa</small></span>
+      </a>
+      <button class="install-action" id="installBtn" type="button" aria-label="Pasang SIP-BPD"><img src="https://i.ibb.co/LXGCnxt6/logobpd.jpg?v=20261208-2" alt=""><span>Pasang Aplikasi</span></button>
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <nav class="navlinks" id="navLinks" aria-label="Navigasi utama"><a href="/index.html" data-page="home">Beranda</a><a href="/profil.html" data-page="profil">Profil BPD</a><a href="/tugas-fungsi.html" data-page="fungsi">Tugas &amp; Fungsi</a><a href="/kegiatan.html" data-page="kegiatan">Kegiatan</a><a href="/informasi.html" data-page="informasi">Informasi Desa</a><a class="nav-cta" href="/app.html">Akses SIP-BPD</a></nav>
+    </div>
+  </header>
+  <main><section class="hero"><div class="container hero-grid"><div><div class="eyebrow">Publikasi dan dokumentasi</div><h1>Berita dan Kegiatan BPD</h1><p>Ikuti informasi rapat, musyawarah, pengawasan, dan kegiatan kelembagaan BPD Desa Pegandekan.</p><div class="actions"><a class="btn btn-light" href="/informasi.html">Informasi Desa</a><a class="btn btn-outline" href="/index.html">Kembali ke Beranda</a></div></div><div class="hero-mark"><img src="https://i.ibb.co/LXGCnxt6/logobpd.jpg" alt="Logo BPD"></div></div></section><section class="activities"><div class="container"><div class="section-head"><div class="kicker">Publikasi resmi</div><h2>Informasi Terbaru</h2><p>Berita dan dokumentasi yang telah diterbitkan pengelola BPD akan muncul di halaman ini.</p></div><div id="publicationsList" class="public-grid"><div class="empty-state"><strong>Memuat publikasi...</strong><p>Berita dan informasi resmi BPD Desa Pegandekan.</p></div></div></div></section></main>
+  <a class="aspirasi-fab" href="/aspirasi.html" aria-label="Buka formulir aspirasi">✉ <span>Sampaikan Aspirasi</span></a>
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand"><img src="https://i.ibb.co/LXGCnxt6/logobpd.jpg?v=20261208-2" alt=""><div><b>SIP-BPD Desa Pegandekan</b><small>Kecamatan Kemangkon · Kabupaten Purbalingga</small></div></div>
+      <div class="footer-copy">© <span id="year"></span> Badan Permusyawaratan Desa Pegandekan<br>Portal informasi khusus Badan Permusyawaratan Desa</div>
+    </div>
+  </footer>
+  <script>
+    (function(){
+      var button=document.getElementById('menuBtn');
+      var nav=document.getElementById('navLinks');
+      if(button&&nav)button.addEventListener('click',function(){
+        var open=nav.classList.toggle('open');
+        button.setAttribute('aria-expanded',String(open));
+        button.textContent=open?'×':'☰';
+      });
+      if(nav)nav.querySelectorAll('a').forEach(function(link){
+        link.addEventListener('click',function(){
+          nav.classList.remove('open');
+          button.setAttribute('aria-expanded','false');
+          button.textContent='☰';
+        });
+      });
+      var yearNode=document.getElementById('year');if(yearNode)yearNode.textContent=new Date().getFullYear();
+      var installPrompt=null,installBtn=document.getElementById("installBtn");
+      function standaloneMode(){return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true}
+      function updateInstallButton(){if(installBtn&&standaloneMode()){installBtn.querySelector("span").textContent="Aplikasi Terpasang";installBtn.disabled=true}}
+      window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();installPrompt=e;});
+      if(installBtn)installBtn.addEventListener("click",async function(){
+        if(standaloneMode())return;
+        if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;updateInstallButton();return}
+        alert("Untuk memasang SIP-BPD:\\n• Android/Chrome: buka menu ⋮ lalu pilih 'Instal aplikasi' atau 'Tambahkan ke layar utama'.\\n• iPhone/iPad: buka melalui Safari, tekan tombol Bagikan, lalu pilih 'Add to Home Screen'.\\n• Komputer: gunakan ikon instal di sisi kanan kolom alamat browser jika tersedia.");
+      });
+      window.addEventListener("appinstalled",updateInstallButton);updateInstallButton();
+      async function loadPublications(){
+        if(!document.getElementById('publicationsList'))return;
+        var target=document.getElementById("publicationsList");
+        try{
+          var response=await fetch("/api",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"getPublications",payload:{}})});
+          var result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||"Gagal memuat publikasi.");
+          var items=(result.data&&result.data.items)||[];
+          if(!items.length){target.innerHTML='<div class="empty-state" style="grid-column:1/-1"><strong>Belum ada publikasi</strong><p>Berita, kegiatan, pengumuman, dan informasi desa akan ditampilkan setelah diterbitkan oleh pengelola BPD.</p></div>';return}
+          target.innerHTML=items.map(function(item){
+            var image=item.image?'<img src="'+escapeHtml(item.image)+'" alt="" loading="lazy" style="width:100%;height:185px;object-fit:cover;border-radius:9px;margin-bottom:12px">':"";
+            var body=item.body?'<details style="margin-top:12px"><summary style="cursor:pointer;color:#15558c;font-weight:700;font-size:13px">Baca selengkapnya</summary><p style="white-space:pre-line;margin-top:10px">'+escapeHtml(item.body)+'</p></details>':"";
+            var video=item.video?'<video controls preload="metadata" style="width:100%;max-height:260px;border-radius:9px;margin:10px 0"><source src="'+escapeHtml(item.video)+'"></video>':"";
+            var file=item.file?'<p><a href="'+escapeHtml(item.file)+'" target="_blank" rel="noopener" style="color:#15558c;font-weight:700">Unduh/Lihat '+escapeHtml(item.fileName||"Lampiran")+'</a></p>':"";
+            var link=item.link?'<p><a href="'+escapeHtml(item.link)+'" target="_blank" rel="noopener" style="color:#15558c;font-weight:700">Lihat tautan tambahan</a></p>':"";
+            return '<article class="public-card">'+image+'<div class="kicker">'+escapeHtml(item.category||"Informasi")+' · '+escapeHtml(item.date||"")+'</div><h3>'+escapeHtml(item.title)+'</h3><p>'+escapeHtml(item.summary||"")+'</p>'+body+video+file+link+'</article>';
+          }).join("");
+        }catch(error){target.innerHTML='<div class="empty-state" style="grid-column:1/-1"><strong>Publikasi belum dapat dimuat</strong><p>'+escapeHtml(error.message)+'</p></div>'}
+      }
+
+      async function loadPublicMembers(){
+        if(!document.getElementById('publicMembers'))return;
+        var target=document.getElementById("publicMembers");
+        try{
+          var response=await fetch("/api",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"getPublicMembers",payload:{}})});
+          var result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||"Gagal memuat profil anggota.");
+          var items=(result.data&&result.data.items)||[];
+          if(!items.length){target.innerHTML='<div class="empty-state member-public-empty"><strong>Profil anggota belum tersedia</strong><p>Administrator dapat mengisi dan memperbarui data melalui dashboard SIP-BPD pada menu Buku Data Anggota BPD.</p></div>';return}
+          var groups={};
+          items.forEach(function(m){var area=m.dusun||"Wilayah belum ditentukan";(groups[area]||(groups[area]=[])).push(m)});
+          var order=Object.keys(groups).sort(function(a,b){var na=(a.match(/\d+/)||[])[0],nb=(b.match(/\d+/)||[])[0];return na&&nb?Number(na)-Number(nb):a.localeCompare(b,"id")});
+          target.innerHTML=order.map(function(area){
+            var cards=groups[area].map(function(m){
+              var role=(m.role||"Anggota BPD").toLowerCase(),icon=/ketua/.test(role)?"♛":/wakil/.test(role)?"⚖":/sekretaris/.test(role)?"▤":/komisi|bidang/.test(role)?"◈":"♙";
+              var photo=m.photo?'<img class="public-member-photo" src="'+escapeHtml(m.photo)+'" alt="Foto '+escapeHtml(m.name)+'" loading="lazy">':'<div class="public-member-photo public-member-avatar">♙</div>';
+              var phone=(m.phone||"").replace(/[^0-9]/g,"");if(phone.indexOf("0")===0)phone="62"+phone.slice(1);
+              var contact=(phone?'<a href="https://wa.me/'+phone+'" target="_blank" rel="noopener">◉ WhatsApp</a>':"")+(m.email?'<a href="mailto:'+escapeHtml(m.email)+'">✉ '+escapeHtml(m.email)+'</a>':"");
+              return '<article class="public-member-card"><div class="public-member-top">'+photo+'<div><div class="public-member-name">'+escapeHtml(m.name)+'</div><div class="public-member-role">'+icon+' '+escapeHtml(m.role||"Anggota BPD")+'</div></div></div><div class="public-member-tags">'+(m.division?'<span class="public-member-tag">'+escapeHtml(m.division)+'</span>':"")+(m.period?'<span class="public-member-tag">Periode '+escapeHtml(m.period)+'</span>':"")+'</div><div class="public-member-contact">'+(contact||'<span style="font-size:11px;color:#64758a">Kontak belum diisi</span>')+'</div></article>';
+            }).join("");
+            return '<div class="public-member-group"><h3>'+escapeHtml(area)+'</h3><div class="public-member-grid">'+cards+'</div></div>';
+          }).join("");
+        }catch(error){target.innerHTML='<div class="empty-state member-public-empty"><strong>Profil anggota belum dapat dimuat</strong><p>'+escapeHtml(error.message)+'</p></div>'}
+      }
+      function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+      async function loadSiteConfig(){
+        try{
+          var response=await fetch("/api",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"getPublicConfig",payload:{}})});
+          var result=await response.json();if(!response.ok||!result.ok)return;
+          var c=result.data||{},logo=c.logo_url||"";
+          if(logo)document.querySelectorAll(".brand img,.install-action img,.hero-mark img").forEach(function(img){img.src=logo});
+          var brand=document.querySelector(".brand strong");if(brand&&c.nama_aplikasi)brand.textContent=c.nama_aplikasi.toUpperCase();
+          var sub=document.querySelector(".brand small");if(sub&&c.nama_bpd)sub.textContent=c.nama_bpd;
+          var top=document.querySelector(".topline .container span");if(top)top.textContent=(c.nama_bpd||"BADAN PERMUSYAWARATAN DESA PEGANDEKAN")+" · "+(c.kabupaten||"KABUPATEN PURBALINGGA");
+          var hero=document.querySelector(".hero-grid>div>p");if(hero&&c.deskripsi_wilayah)hero.textContent=c.deskripsi_wilayah;
+          var icon=document.querySelector("link[rel=icon]");if(icon&&logo)icon.href=logo;
+          var apple=document.querySelector("link[rel=apple-touch-icon]");if(apple&&logo)apple.href=logo;
+          document.title=(c.nama_aplikasi||"SIP-BPD")+" | "+(c.desa||"Desa Pegandekan");
+        }catch(error){console.warn("Konfigurasi website:",error)}
+      }
+      var active=document.body.getAttribute("data-page");document.querySelectorAll(".navlinks a[data-page]").forEach(function(a){if(a.getAttribute("data-page")===active){a.setAttribute("aria-current","page");a.style.color="#15558c";a.style.fontWeight="850"}});
+      loadSiteConfig();
+      loadPublications();
+      loadPublicMembers();
+      if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(err){console.warn("PWA service worker:",err);});});
+    })();
+  </script>
+</body>
+</html>
