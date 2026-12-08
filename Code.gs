@@ -947,7 +947,8 @@ function apiCreateUser(token, data) {
     const id = Utilities.getUuid();
 
     sh.appendRow([id, name, username, passwordHash_(password, salt), salt, role, true, new Date()]);
-    audit_(user, 'CREATE', 'Pengguna', id, 'Pengguna baru ' + username);
+    PropertiesService.getScriptProperties().setProperty('SIP_BPD_FORCE_PASSWORD_CHANGE_' + id, 'true');
+    audit_(user, 'CREATE', 'Pengguna', id, 'Pengguna baru ' + username + '; wajib mengganti password saat login pertama');
   } finally {
     lock.releaseLock();
   }
@@ -1026,7 +1027,7 @@ function apiUpdateUser(token, data) {
   const role = clean_(data && data.role,50);
   const active = data && data.aktif === true;
   if (!id || !name || !ROLES.includes(role)) throw new Error('Data pengguna tidak valid.');
-  if (id === actor.id && !active) throw new Error('Akun admin yang sedang digunakan tidak dapat dinonaktifkan.');
+  if (id === actor.id && (!active || role !== 'Admin BPD')) throw new Error('Peran dan status akun Admin yang sedang digunakan tidak boleh diubah dari sesi ini.');
   const sh = sheet_('Pengguna'), rows = sh.getDataRange().getValues();
   for (let i=1;i<rows.length;i++) {
     if(String(rows[i][0])!==id) continue;
