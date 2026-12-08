@@ -1,4 +1,4 @@
-# SIP-BPD Desa Pegandekan — Versi 1.3
+# SIP-BPD Desa Pegandekan — Versi 1.4
 
 Paket aplikasi SIP-BPD berbasis Google Sheets + Google Apps Script, dengan Cloudflare Worker menyajikan website publik dari folder `public`.
 
@@ -6,7 +6,7 @@ Paket aplikasi SIP-BPD berbasis Google Sheets + Google Apps Script, dengan Cloud
 **Aplikasi SIP-BPD:** https://bpd.pegandekan.my.id
 
 ## Isi aplikasi
-- `Code.gs`: backend, autentikasi, hak akses, CRUD, audit log, dan pemeriksaan kesehatan.
+- `Code.gs`: backend khusus pengguna internal BPD (Admin BPD, Ketua BPD, Anggota BPD), autentikasi, hak akses, CRUD, audit log, dan pemeriksaan kesehatan.
 - `Index.html`: halaman login dan aplikasi.
 - `Styles.html`: desain responsif dan cetak.
 - `Client.html`: navigasi, dashboard, formulir, pencarian, cetak, ekspor CSV, dan ganti password.
@@ -60,4 +60,4 @@ Jangan commit `.clasp.json` yang berisi ID proyek pribadi ke repositori publik. 
 - Versi 1.2 merupakan paket konfigurasi dan deployment; bukan klaim bahwa aplikasi telah live atau bahwa migrasi backend ke Cloudflare telah selesai.
 
 ## Versi
-- 1.3 — password admin awal dibuat acak dan hanya ditampilkan satu kali; fitur ganti password ditambahkan ke antarmuka.
+- 1.4 — halaman publik difokuskan pada informasi BPD dan informasi umum desa; peran aplikasi dibatasi untuk Admin BPD, Ketua BPD, dan Anggota BPD.\n- 1.3 — password admin awal dibuat acak dan hanya ditampilkan satu kali; fitur ganti password ditambahkan ke antarmuka.
