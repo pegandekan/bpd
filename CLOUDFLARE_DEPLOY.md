@@ -33,14 +33,9 @@ npx wrangler deploy
 2. Pastikan nameserver di registrar domain sama persis dengan nameserver yang ditampilkan Cloudflare.
 3. Buka **DNS > Records** dan periksa hostname `bpd`. Hapus atau ubah hanya record `bpd` yang bertentangan setelah dipastikan tidak digunakan layanan lain. Jangan mengubah record untuk domain akar `pegandekan.my.id` atau record email (MX/TXT) yang masih digunakan portal/desa.
 4. Deploy Worker dari root repositori dengan `npx wrangler deploy`. Konfigurasi Wrangler akan mendaftarkan Custom Domain `bpd.pegandekan.my.id`.
-5. Buka **Workers & Pages** > Worker `sip-bpd-pegandekan` > **Settings > Variables and Secrets**.
-6. Tambahkan variable teks bernama `SIP_BPD_GAS_URL`.
-7. Isi dengan URL Web App Google Apps Script yang sudah di-deploy, contoh format:
-
-   `https://script.google.com/macros/s/DEPLOYMENT_ID/exec`
-
-8. Simpan perubahan dan lakukan redeploy bila diminta.
-9. Uji `https://bpd.pegandekan.my.id`. Pastikan pengalihan menuju halaman login SIP-BPD.
+5. Worker sudah menggunakan URL Web App yang diberikan pemilik sebagai alamat bawaan. Jika suatu saat URL deployment berubah, buka **Workers & Pages** > Worker `sip-bpd-pegandekan` > **Settings > Variables and Secrets**, lalu tambahkan variable teks `SIP_BPD_GAS_URL` dengan URL baru.
+6. Pastikan deployment Worker terbaru selesai.
+7. Uji `https://bpd.pegandekan.my.id`. Pastikan pengalihan menuju halaman login SIP-BPD.
 
 ## Catatan
 
