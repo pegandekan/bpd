@@ -121,6 +121,24 @@
         </div>
       </div>
     </section>
+    <section class="activities" id="aspirasi">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Suara masyarakat</div><h2>Sampaikan Aspirasi</h2><p>Sampaikan usulan, masukan, atau pengaduan kepada BPD Desa Pegandekan. Aspirasi akan dicatat dalam Buku Data Aspirasi Masyarakat untuk ditelaah dan ditindaklanjuti.</p></div>
+        <div class="panel" style="max-width:850px;margin:0 auto;background:#fff;border:1px solid #dbe5ef;border-radius:14px;padding:22px">
+          <form id="publicAspirasiForm">
+            <div class="formgrid">
+              <div><label>Nama lengkap <input name="nama" maxlength="120" required autocomplete="name" placeholder="Nama Anda"></label></div>
+              <div><label>Nomor WhatsApp / Kontak (opsional) <input name="kontak" maxlength="80" autocomplete="tel" placeholder="Nomor yang dapat dihubungi"></label></div>
+              <div><label>Kategori aspirasi <select name="kategori" required><option value="">Pilih kategori</option><option>Usulan</option><option>Pengaduan</option><option>Masukan</option><option>Pembangunan Desa</option><option>Pemerintahan Desa</option><option>Kemasyarakatan</option><option>Lainnya</option></select></label></div>
+              <div style="grid-column:1/-1"><label>Isi aspirasi <textarea name="isi" rows="5" maxlength="5000" required placeholder="Tuliskan aspirasi secara jelas dan santun (minimal 10 karakter)"></textarea></label></div>
+              <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+            </div>
+            <div class="form-actions" style="margin-top:14px"><button type="submit" id="submitAspirasiBtn">Kirim Aspirasi</button><span id="aspirasiStatus" role="status" aria-live="polite"></span></div>
+            <p class="muted" style="font-size:12px;margin-top:12px">Data aspirasi digunakan untuk keperluan penelaahan dan tindak lanjut BPD. Nama dan kontak tidak ditampilkan pada halaman publik.</p>
+          </form>
+        </div>
+      </div>
+    </section>
     <section class="activities" id="kegiatan">
       <div class="container">
         <div class="section-head"><div class="kicker">Publikasi</div><h2>Berita dan Kegiatan BPD</h2><p>Dokumentasi rapat, musyawarah, pengawasan, dan kegiatan kelembagaan BPD Desa Pegandekan.</p></div>
@@ -177,6 +195,20 @@
         alert("Untuk memasang SIP-BPD:\\n• Android/Chrome: buka menu ⋮ lalu pilih 'Instal aplikasi' atau 'Tambahkan ke layar utama'.\\n• iPhone/iPad: buka melalui Safari, tekan tombol Bagikan, lalu pilih 'Add to Home Screen'.\\n• Komputer: gunakan ikon instal di sisi kanan kolom alamat browser jika tersedia.");
       });
       window.addEventListener("appinstalled",updateInstallButton);updateInstallButton();
+      var aspirasiForm=document.getElementById("publicAspirasiForm");
+      aspirasiForm.addEventListener("submit",async function(event){
+        event.preventDefault();
+        var button=document.getElementById("submitAspirasiBtn"),status=document.getElementById("aspirasiStatus");
+        var formData=new FormData(aspirasiForm),payload={};
+        formData.forEach(function(value,key){payload[key]=String(value).trim()});
+        button.disabled=true;status.textContent="Mengirim aspirasi...";
+        try{
+          var response=await fetch("/api",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"submitPublicAspirasi",payload:payload})});
+          var result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||"Aspirasi gagal dikirim.");
+          aspirasiForm.reset();status.textContent=(result.data&&result.data.message)||"Aspirasi berhasil dikirim.";
+        }catch(error){status.textContent=error.message}
+        finally{button.disabled=false}
+      });
       async function loadPublications(){
         var target=document.getElementById("publicationsList");
         try{
