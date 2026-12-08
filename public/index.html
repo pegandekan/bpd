@@ -64,6 +64,8 @@
 
     .aspirasi-callout{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:30px 34px;background:linear-gradient(115deg,#10365f,#1b6098);border-radius:15px;color:#fff;box-shadow:var(--shadow)}.aspirasi-callout .kicker{color:#b9d9f2}.aspirasi-callout h2{margin:7px 0 9px;font-size:clamp(22px,3vw,30px);line-height:1.25}.aspirasi-callout p{max-width:700px;margin:0;color:#d8e7f4;font-size:13px}.aspirasi-callout .btn{flex:0 0 auto}.aspirasi-fab{position:fixed;right:22px;bottom:22px;z-index:30;display:flex;align-items:center;gap:9px;padding:13px 18px;border-radius:999px;background:#15558c;color:#fff;font-size:13px;font-weight:800;box-shadow:0 9px 28px #09254145;border:2px solid #fff}.aspirasi-fab:hover{background:#0c2d50;transform:translateY(-2px)}
     @media(max-width:700px){.aspirasi-callout{display:block;padding:23px}.aspirasi-callout .btn{margin-top:18px}.aspirasi-fab{right:13px;bottom:14px;padding:11px 15px;font-size:12px}}
+
+    .public-member-groups{display:grid;gap:25px}.public-member-group h3{display:flex;align-items:center;gap:10px;color:var(--navy);font-size:18px;margin:0 0 14px}.public-member-group h3:before{content:"";width:5px;height:22px;border-radius:5px;background:var(--gold)}.public-member-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.public-member-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 8px 24px #10365f0b;min-width:0}.public-member-top{display:flex;align-items:center;gap:13px}.public-member-photo{width:66px;height:66px;flex:0 0 66px;border-radius:16px;object-fit:cover;background:var(--pale)}.public-member-avatar{display:grid;place-items:center;color:var(--blue);font-size:28px}.public-member-name{font-size:16px;color:var(--navy);font-weight:800;line-height:1.3}.public-member-role{font-size:12px;color:var(--blue2);font-weight:750;margin-top:4px}.public-member-tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.public-member-tag{background:#edf4fa;color:#315777;border-radius:99px;padding:5px 9px;font-size:10px;font-weight:750}.public-member-contact{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:13px}.public-member-contact a{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:750;color:var(--blue);background:#f5f8fb;padding:8px 10px;border-radius:8px;overflow-wrap:anywhere}.public-member-contact a:hover{background:#e8f1f9}.member-public-empty{grid-column:1/-1}@media(max-width:850px){.public-member-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.public-member-grid{grid-template-columns:1fr}.public-member-card{padding:17px}}
 </style>
 </head>
 <body>
@@ -112,6 +114,13 @@
           <p>Portal ini disiapkan sebagai pusat informasi kegiatan dan administrasi BPD, sekaligus sarana untuk memperkuat keterbukaan informasi serta komunikasi informasi kelembagaan BPD serta informasi umum Desa Pegandekan.</p>
           <div class="about-note">Data profil, susunan keanggotaan, masa jabatan, dan dokumentasi resmi akan ditampilkan setelah diverifikasi dan dimasukkan oleh pengelola.</div>
         </div>
+      </div>
+    </section>
+
+    <section id="profil-anggota" class="member-public-section" style="background:#f5f8fb">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Profil kelembagaan</div><h2>Profil Anggota BPD</h2><p>Susunan anggota Badan Permusyawaratan Desa Pegandekan berdasarkan wilayah keterwakilan.</p></div>
+        <div id="publicMembers" class="public-member-groups"><div class="empty-state"><strong>Memuat profil anggota...</strong><p>Data anggota BPD akan ditampilkan di sini.</p></div></div>
       </div>
     </section>
     <section id="fungsi" style="background:#f5f8fb">
@@ -206,6 +215,29 @@
           }).join("");
         }catch(error){target.innerHTML='<div class="empty-state" style="grid-column:1/-1"><strong>Publikasi belum dapat dimuat</strong><p>'+escapeHtml(error.message)+'</p></div>'}
       }
+
+      async function loadPublicMembers(){
+        var target=document.getElementById("publicMembers");
+        try{
+          var response=await fetch("/api",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"getPublicMembers",payload:{}})});
+          var result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||"Gagal memuat profil anggota.");
+          var items=(result.data&&result.data.items)||[];
+          if(!items.length){target.innerHTML='<div class="empty-state member-public-empty"><strong>Profil anggota belum tersedia</strong><p>Administrator dapat mengisi dan memperbarui data melalui dashboard SIP-BPD pada menu Buku Data Anggota BPD.</p></div>';return}
+          var groups={};
+          items.forEach(function(m){var area=m.dusun||"Wilayah belum ditentukan";(groups[area]||(groups[area]=[])).push(m)});
+          var order=Object.keys(groups).sort(function(a,b){var na=(a.match(/\d+/)||[])[0],nb=(b.match(/\d+/)||[])[0];return na&&nb?Number(na)-Number(nb):a.localeCompare(b,"id")});
+          target.innerHTML=order.map(function(area){
+            var cards=groups[area].map(function(m){
+              var role=(m.role||"Anggota BPD").toLowerCase(),icon=/ketua/.test(role)?"♛":/wakil/.test(role)?"⚖":/sekretaris/.test(role)?"▤":/komisi|bidang/.test(role)?"◈":"♙";
+              var photo=m.photo?'<img class="public-member-photo" src="'+escapeHtml(m.photo)+'" alt="Foto '+escapeHtml(m.name)+'" loading="lazy">':'<div class="public-member-photo public-member-avatar">♙</div>';
+              var phone=(m.phone||"").replace(/[^0-9]/g,"");if(phone.indexOf("0")===0)phone="62"+phone.slice(1);
+              var contact=(phone?'<a href="https://wa.me/'+phone+'" target="_blank" rel="noopener">◉ WhatsApp</a>':"")+(m.email?'<a href="mailto:'+escapeHtml(m.email)+'">✉ '+escapeHtml(m.email)+'</a>':"");
+              return '<article class="public-member-card"><div class="public-member-top">'+photo+'<div><div class="public-member-name">'+escapeHtml(m.name)+'</div><div class="public-member-role">'+icon+' '+escapeHtml(m.role||"Anggota BPD")+'</div></div></div><div class="public-member-tags">'+(m.division?'<span class="public-member-tag">'+escapeHtml(m.division)+'</span>':"")+(m.period?'<span class="public-member-tag">Periode '+escapeHtml(m.period)+'</span>':"")+'</div><div class="public-member-contact">'+(contact||'<span style="font-size:11px;color:#64758a">Kontak belum diisi</span>')+'</div></article>';
+            }).join("");
+            return '<div class="public-member-group"><h3>'+escapeHtml(area)+'</h3><div class="public-member-grid">'+cards+'</div></div>';
+          }).join("");
+        }catch(error){target.innerHTML='<div class="empty-state member-public-empty"><strong>Profil anggota belum dapat dimuat</strong><p>'+escapeHtml(error.message)+'</p></div>'}
+      }
       function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
       async function loadSiteConfig(){
         try{
@@ -224,6 +256,7 @@
       }
       loadSiteConfig();
       loadPublications();
+      loadPublicMembers();
       if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(err){console.warn("PWA service worker:",err);});});
     })();
   </script>
