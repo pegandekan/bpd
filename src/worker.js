@@ -10,7 +10,7 @@
  */
 export default {
   async fetch(request, env) {
-    const destination = (env.SIP_BPD_GAS_URL || "https://script.google.com/macros/s/AKfycbwT1TQP9V4zdwrAz2LG3ZyFNuUbg6qlGOO0ShH2h0i1d2nERw47K04FkeKCGLB3M-Yz3Q/exec").trim();
+    const destination = (env.SIP_BPD_GAS_URL || "https://script.google.com/macros/s/AKfycbzGZjVpjup6wBHYJPlHt4z4GHMKNKfIcyEGeZguRinq7Tsf71T0pqF8XdK-dpX5OgI65Q/exec").trim();
 
     if (!destination) {
       return env.ASSETS.fetch(request);
