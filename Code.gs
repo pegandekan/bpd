@@ -37,7 +37,7 @@ const BOOKS = {
   Buku4: { title: 'Buku Data Inventaris BPD', fields: [['Jenis Barang/Bangunan','text'],['Asal: APBDesa','text'],['Bantuan Pemerintah','text'],['Bantuan Provinsi','text'],['Bantuan Kab/Kota','text'],['Awal Tahun: Baik','number'],['Awal Tahun: Rusak','number'],['Penghapusan: Rusak','text'],['Penghapusan: Dijual','text'],['Penghapusan: Disumbangkan','text'],['Tanggal Penghapusan','date'],['Akhir Tahun: Baik','number'],['Akhir Tahun: Rusak','number'],['Keterangan','text']] },
   Buku5: { title: 'Buku Laporan Keuangan', fields: [['Tanggal','date'],['Uraian','text'],['Penerimaan (Rp)','number'],['Pengeluaran (Rp)','number']] },
   Buku6: { title: 'Buku Tamu BPD', fields: [['Tanggal','date'],['Nama','text'],['Jabatan','text'],['Alamat','text'],['Keperluan','text']] },
-  Buku7: { title: 'Buku Data Anggota BPD', fields: [['Nama Lengkap','text'],['NIP','text'],['Jenis Kelamin','select',['Laki-laki','Perempuan']],['Tempat, Tanggal Lahir','text'],['Agama','text'],['Jabatan','text'],['Pendidikan Terakhir','text'],['No. & Tgl. SK Pengangkatan','text'],['No. & Tgl. SK Pemberhentian','text'],['Keterangan','text'],['Nomor HP/WhatsApp','text'],['Email','text'],['Alamat Domisili','textarea'],['Foto Profil URL','url'],['Bidang/Komisi','text'],['Periode Jabatan','text'],['Status Keanggotaan','select',['Aktif','Berakhir']]] },
+  Buku7: { title: 'Buku Data Anggota BPD', fields: [['Nama Lengkap','text'],['NIP','text'],['Jenis Kelamin','select',['Laki-laki','Perempuan']],['Tempat, Tanggal Lahir','text'],['Agama','text'],['Jabatan','text'],['Pendidikan Terakhir','text'],['No. & Tgl. SK Pengangkatan','text'],['No. & Tgl. SK Pemberhentian','text'],['Keterangan','text'],['Nomor HP/WhatsApp','text'],['Email','text'],['Alamat Domisili','textarea'],['Foto Profil URL','url'],['Bidang/Komisi','text'],['Periode Jabatan','text'],['Status Keanggotaan','select',['Aktif','Berakhir']],['Wilayah/Dusun','text']] },
   Buku8: { title: 'Buku Data Kegiatan BPD', fields: [['Hari/Tanggal','date'],['Jenis Kegiatan','text'],['Pelaksana','text'],['Agenda dan Hasil Kegiatan','textarea'],['Keterangan','text']] },
   Buku9: { title: 'Buku Data Aspirasi Masyarakat', fields: [['Hari/Tanggal','date'],['Nama/Lembaga Penyampai','text'],['Aspirasi yang Disampaikan','textarea'],['Tindak Lanjut','textarea']] },
   Buku10: { title: 'Buku Daftar Hadir Rapat BPD', fields: [['Nama','text'],['Jabatan','text'],['Status Tanda Tangan','select',['Hadir','Tidak Hadir']],['Keterangan','text']] },
@@ -90,6 +90,9 @@ function doPost(e) {
         break;
       case 'getPublicConfig':
         data = apiPublicConfig();
+        break;
+      case 'getPublicMembers':
+        data = apiPublicMembersPublic();
         break;
       case 'saveSettings':
         data = apiSaveSettings(p.token, p.settings || {});
@@ -592,6 +595,34 @@ function apiPublicConfig() {
   const result = {};
   keys.forEach(function(key){ if(all[key] != null) result[key] = all[key]; });
   return result;
+}
+
+
+function apiPublicMembersPublic() {
+  const sh = sheet_('Buku7');
+  const last = sh.getLastRow();
+  if (last < 2) return { items: [] };
+  const headers = sh.getRange(1, 1, 1, sh.getLastColumn()).getDisplayValues()[0];
+  const required = ['Nama Lengkap','Jabatan','Foto Profil URL','Nomor HP/WhatsApp','Email','Bidang/Komisi','Periode Jabatan','Status Keanggotaan','Wilayah/Dusun'];
+  if (required.some(function(h){ return headers.indexOf(h) < 0; })) return { items: [], setupRequired: true };
+  const rows = sh.getRange(2, 1, last - 1, sh.getLastColumn()).getDisplayValues();
+  const ix = {}; headers.forEach(function(h,i){ ix[h]=i; });
+  const items = rows.filter(function(r){
+    return String(r[ix['Status Keanggotaan']] || 'Aktif').trim().toLowerCase() === 'aktif' && r[ix['Nama Lengkap']];
+  }).map(function(r){
+    function val(key,max){ return clean_(r[ix[key]],max||200); }
+    const email = val('Email',160);
+    const phone = val('Nomor HP/WhatsApp',40).replace(/[^0-9+]/g,'');
+    const photoUrl = val('Foto Profil URL',500);
+    return {
+      name:val('Nama Lengkap',120), role:val('Jabatan',100),
+      photo:/^https:\/\//i.test(photoUrl) ? photoUrl : '',
+      phone:phone, email:/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : '',
+      division:val('Bidang/Komisi',120), period:val('Periode Jabatan',80),
+      dusun:val('Wilayah/Dusun',100)
+    };
+  });
+  return { items:items };
 }
 
 function apiPublicationsPublic() {
