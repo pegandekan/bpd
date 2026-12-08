@@ -11,10 +11,10 @@
   "theme_color": "#123e70",
   "icons": [
     {
-      "src": "/pwa-icon.svg",
+      "src": "https://i.ibb.co/LXGCnxt6/logobpd.jpg",
       "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/jpeg",
+      "purpose": "any"
     }
   ]
 }
