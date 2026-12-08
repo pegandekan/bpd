@@ -619,7 +619,7 @@ function apiPublicMembersPublic() {
     const photoUrl = val('Foto Profil URL',500);
     return {
       name:val('Nama Lengkap',120), role:val('Jabatan',100),
-      photo:/^https:\/\//i.test(photoUrl) ? photoUrl : '',
+      photo:normalizeMemberPhotoUrl_(photoUrl),
       phone:phone, email:/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : '',
       division:val('Bidang/Komisi',120), period:val('Periode Jabatan',80),
       dusun:val('Wilayah/Dusun',100)
@@ -790,6 +790,14 @@ function apiUploadDocument(token, fileData) {
 }
 
 
+function normalizeMemberPhotoUrl_(value) {
+  const url = String(value || '').trim();
+  if (!/^https:\/\//i.test(url)) return '';
+  const driveId = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^#]*id=|thumbnail\?[^#]*id=)([A-Za-z0-9_-]+)/i);
+  if (driveId) return 'https://drive.google.com/thumbnail?id=' + driveId[1] + '&sz=w800';
+  return url;
+}
+
 function apiUploadMemberPhoto(token, fileData) {
   const user = session_(token);
   if (!canWrite_(user, 'Buku7')) throw new Error('Anda tidak memiliki izin mengubah profil anggota BPD.');
@@ -808,7 +816,7 @@ function apiUploadMemberPhoto(token, fileData) {
   const driveFile = folder.createFile(Utilities.newBlob(bytes, mime, 'Foto_Anggota_BPD_' + stamp + '_' + safeName));
   driveFile.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
   driveFile.setDescription('Foto profil anggota BPD SIP-BPD | Diunggah oleh ' + user.nama);
-  const url = 'https://drive.google.com/uc?export=view&id=' + driveFile.getId();
+  const url = 'https://drive.google.com/thumbnail?id=' + driveFile.getId() + '&sz=w800';
   audit_(user, 'UPLOAD', 'Buku7', driveFile.getId(), 'Unggah foto profil anggota: ' + driveFile.getName());
   return { id: driveFile.getId(), name: driveFile.getName(), url: url };
 }
