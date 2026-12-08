@@ -227,6 +227,22 @@
         }catch(error){target.innerHTML='<div class="empty-state" style="grid-column:1/-1"><strong>Publikasi belum dapat dimuat</strong><p>'+escapeHtml(error.message)+'</p></div>'}
       }
       function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+      async function loadSiteConfig(){
+        try{
+          var response=await fetch("/api",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"getPublicConfig",payload:{}})});
+          var result=await response.json();if(!response.ok||!result.ok)return;
+          var c=result.data||{},logo=c.logo_url||"";
+          if(logo)document.querySelectorAll(".brand img,.install-action img,.hero-mark img").forEach(function(img){img.src=logo});
+          var brand=document.querySelector(".brand strong");if(brand&&c.nama_aplikasi)brand.textContent=c.nama_aplikasi.toUpperCase();
+          var sub=document.querySelector(".brand small");if(sub&&c.nama_bpd)sub.textContent=c.nama_bpd;
+          var top=document.querySelector(".topline .container span");if(top)top.textContent=(c.nama_bpd||"BADAN PERMUSYAWARATAN DESA PEGANDEKAN")+" · "+(c.kabupaten||"KABUPATEN PURBALINGGA");
+          var hero=document.querySelector(".hero-grid>div>p");if(hero&&c.deskripsi_wilayah)hero.textContent=c.deskripsi_wilayah;
+          var icon=document.querySelector("link[rel=icon]");if(icon&&logo)icon.href=logo;
+          var apple=document.querySelector("link[rel=apple-touch-icon]");if(apple&&logo)apple.href=logo;
+          document.title=(c.nama_aplikasi||"SIP-BPD")+" | "+(c.desa||"Desa Pegandekan");
+        }catch(error){console.warn("Konfigurasi website:",error)}
+      }
+      loadSiteConfig();
       loadPublications();
       if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(err){console.warn("PWA service worker:",err);});});
     })();
