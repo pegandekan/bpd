@@ -143,10 +143,10 @@
           var result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||"Gagal memuat profil anggota.");
           var items=(result.data&&result.data.items)||[];
           if(!items.length){target.innerHTML='<div class="empty-state member-public-empty"><strong>Profil anggota belum tersedia</strong><p>Administrator dapat mengisi dan memperbarui data melalui dashboard SIP-BPD pada menu Buku Data Anggota BPD.</p></div>';return}
-          var groups={};
-          items.forEach(function(m){var area=m.dusun||"Wilayah belum ditentukan";(groups[area]||(groups[area]=[])).push(m)});
-          var order=Object.keys(groups).sort(function(a,b){var na=(a.match(/\d+/)||[])[0],nb=(b.match(/\d+/)||[])[0];return na&&nb?Number(na)-Number(nb):a.localeCompare(b,"id")});
-          target.innerHTML=order.map(function(area){
+          var groups={},areaInfo={1:{title:"Dusun 1",villages:"Kraganalan · Lentong"},2:{title:"Dusun 2",villages:"Gandekan · Binangun"},3:{title:"Dusun 3",villages:"Majingklak · Cilopot"}};
+          items.forEach(function(m){var raw=String(m.dusun||"").trim(),match=raw.match(/(?:dusun\\s*)?(\\d+)/i),number=match?Number(match[1]):0;var key=number>=1&&number<=3?String(number):(raw||"lainnya");(groups[key]||(groups[key]=[])).push(m)});
+          var order=Object.keys(groups).sort(function(a,b){var na=Number(a),nb=Number(b);if(na&&nb)return na-nb;if(na)return -1;if(nb)return 1;return a.localeCompare(b,"id")});
+          target.innerHTML=order.map(function(area,index){var info=areaInfo[area],heading=info?info.title:(area==="lainnya"?"Wilayah belum ditentukan":area),villages=info?info.villages:"";
             var cards=groups[area].map(function(m){
               var role=(m.role||"Anggota BPD").toLowerCase(),icon=/ketua/.test(role)?"♛":/wakil/.test(role)?"⚖":/sekretaris/.test(role)?"▤":/komisi|bidang/.test(role)?"◈":"♙";
               var photo=m.photo?'<img class="public-member-photo" src="'+escapeHtml(m.photo)+'" alt="Foto '+escapeHtml(m.name)+'" loading="lazy">':'<div class="public-member-photo public-member-avatar">♙</div>';
