@@ -37,7 +37,7 @@ const BOOKS = {
   Buku4: { title: 'Buku Data Inventaris BPD', fields: [['Jenis Barang/Bangunan','text'],['Asal: APBDesa','text'],['Bantuan Pemerintah','text'],['Bantuan Provinsi','text'],['Bantuan Kab/Kota','text'],['Awal Tahun: Baik','number'],['Awal Tahun: Rusak','number'],['Penghapusan: Rusak','text'],['Penghapusan: Dijual','text'],['Penghapusan: Disumbangkan','text'],['Tanggal Penghapusan','date'],['Akhir Tahun: Baik','number'],['Akhir Tahun: Rusak','number'],['Keterangan','text']] },
   Buku5: { title: 'Buku Laporan Keuangan', fields: [['Tanggal','date'],['Uraian','text'],['Penerimaan (Rp)','number'],['Pengeluaran (Rp)','number']] },
   Buku6: { title: 'Buku Tamu BPD', fields: [['Tanggal','date'],['Nama','text'],['Jabatan','text'],['Alamat','text'],['Keperluan','text']] },
-  Buku7: { title: 'Buku Data Anggota BPD', fields: [['Nama Lengkap','text'],['NIP','text'],['Jenis Kelamin','select',['Laki-laki','Perempuan']],['Tempat, Tanggal Lahir','text'],['Agama','text'],['Jabatan','text'],['Pendidikan Terakhir','text'],['No. & Tgl. SK Pengangkatan','text'],['No. & Tgl. SK Pemberhentian','text'],['Keterangan','text']] },
+  Buku7: { title: 'Buku Data Anggota BPD', fields: [['Nama Lengkap','text'],['NIP','text'],['Jenis Kelamin','select',['Laki-laki','Perempuan']],['Tempat, Tanggal Lahir','text'],['Agama','text'],['Jabatan','text'],['Pendidikan Terakhir','text'],['No. & Tgl. SK Pengangkatan','text'],['No. & Tgl. SK Pemberhentian','text'],['Keterangan','text'],['Nomor HP/WhatsApp','text'],['Email','text'],['Alamat Domisili','textarea'],['Foto Profil URL','url'],['Bidang/Komisi','text'],['Periode Jabatan','text'],['Status Keanggotaan','select',['Aktif','Berakhir']]] },
   Buku8: { title: 'Buku Data Kegiatan BPD', fields: [['Hari/Tanggal','date'],['Jenis Kegiatan','text'],['Pelaksana','text'],['Agenda dan Hasil Kegiatan','textarea'],['Keterangan','text']] },
   Buku9: { title: 'Buku Data Aspirasi Masyarakat', fields: [['Hari/Tanggal','date'],['Nama/Lembaga Penyampai','text'],['Aspirasi yang Disampaikan','textarea'],['Tindak Lanjut','textarea']] },
   Buku10: { title: 'Buku Daftar Hadir Rapat BPD', fields: [['Nama','text'],['Jabatan','text'],['Status Tanda Tangan','select',['Hadir','Tidak Hadir']],['Keterangan','text']] },
@@ -205,6 +205,24 @@ function setupSystem() {
 
   PropertiesService.getScriptProperties().setProperty(APP.SPREADSHEET_KEY, ss.getId());
   return 'Setup selesai. ' + Object.keys(defs).length + ' sheet tersedia. Data yang sudah ada tidak dihapus.';
+}
+
+/**
+ * Jalankan SATU KALI untuk menambahkan kolom profil anggota pada Buku7.
+ * Hanya menambahkan kolom yang belum ada; seluruh data dan kolom lama dipertahankan.
+ */
+function upgradeBuku7ProfileColumns() {
+  const sh = sheet_('Buku7');
+  const expected = ['ID'].concat(BOOKS.Buku7.fields.map(function(field){ return field[0]; }));
+  const oldPrefix = expected.slice(0, 11);
+  const current = sh.getRange(1,1,1,Math.max(1,sh.getLastColumn())).getDisplayValues()[0];
+  if (oldPrefix.some(function(header,index){ return current[index] !== header; })) {
+    throw new Error('Struktur kolom lama Buku7 tidak sesuai. Tidak ada perubahan yang dilakukan.');
+  }
+  const missing = expected.slice(current.length);
+  if (missing.length) sh.getRange(1,current.length+1,1,missing.length).setValues([missing]);
+  sh.setFrozenRows(1);
+  return missing.length ? 'Kolom profil anggota berhasil ditambahkan: '+missing.join(', ') : 'Kolom profil anggota sudah tersedia. Tidak ada perubahan.';
 }
 
 function ensureSheet_(ss, name, headers) {
