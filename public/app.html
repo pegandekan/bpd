@@ -22,7 +22,7 @@ header{height:auto;min-height:68px;background:#123e70;color:#fff;display:flex;al
 </form></div>
 <div id="appView" class="appView hidden">
 <header><div class="brand"><img src="https://i.ibb.co/LXGCnxt6/logobpd.jpg" alt=""><div><b>SIP-BPD DESA PEGANDEKAN</b><small>Kecamatan Kemangkon · Kabupaten Purbalingga</small></div></div><div class="userbar"><span id="who"></span><button class="ghost" id="logoutBtn">Keluar</button></div></header>
-<div class="layout"><aside id="sidebar"><button data-home class="active"><span class="nav-icon"></span><span>Ringkasan</span></button><button id="letterNav" class="ghost"><span class="nav-icon"></span><span>Generator Surat</span></button><h3>Buku Administrasi</h3><div id="bookNav"></div><h3>Modul BPD</h3><div id="moduleNav"></div><h3>Akun</h3><button id="passwordNav" class="ghost"><span class="nav-icon"></span><span>Ganti Password</span></button></aside><main id="content"><h2>Dashboard SIP-BPD</h2></main></div>
+<div class="layout"><aside id="sidebar"><button data-home class="active"><span class="nav-icon"></span><span>Ringkasan</span></button><button id="letterNav" class="ghost"><span class="nav-icon"></span><span>Generator Surat</span></button><button id="documentNav" class="ghost"><span class="nav-icon"></span><span>Arsip Dokumen</span></button><h3>Buku Administrasi</h3><div id="bookNav"></div><h3>Modul BPD</h3><div id="moduleNav"></div><h3>Akun</h3><button id="passwordNav" class="ghost"><span class="nav-icon"></span><span>Ganti Password</span></button></aside><main id="content"><h2>Dashboard SIP-BPD</h2></main></div>
 </div>
 <script>
 const $=id=>document.getElementById(id);let TOKEN="",USER=null,BOOKS=[],MODULES=[],CURRENT="";
@@ -47,7 +47,7 @@ $("bookNav").innerHTML=BOOKS.map(b=>'<button data-module="'+esc(b.id)+'">'+navIc
 $("moduleNav").innerHTML=MODULES.map(m=>'<button data-module="'+esc(m.id)+'">'+navIcon(m.title)+'<span>'+esc(m.title)+'</span></button>').join("");
 $("sidebar").querySelectorAll("[data-module]").forEach(b=>b.addEventListener("click",()=>openModule(b.dataset.module)))}
 function setActive(mod){$("sidebar").querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.module===mod||(!mod&&b.hasAttribute("data-home"))))}
-$("sidebar").querySelector("[data-home]").addEventListener("click",home);$("letterNav").addEventListener("click",showLetterGenerator);$("passwordNav").addEventListener("click",()=>{setActive("");showPasswordForm(false)});
+$("sidebar").querySelector("[data-home]").addEventListener("click",home);$("letterNav").addEventListener("click",showLetterGenerator);$("documentNav").addEventListener("click",showDocumentArchive);$("passwordNav").addEventListener("click",()=>{setActive("");showPasswordForm(false)});
 async function home(){setActive("");try{const d=await api("dashboard",{token:TOKEN});$("content").innerHTML='<h2>Dashboard SIP-BPD</h2><p class="muted">Ringkasan administrasi internal BPD Desa Pegandekan</p><div class="stats">'+[['Anggota BPD',d.anggota],['Surat Masuk',d.suratMasuk],['Surat Keluar',d.suratKeluar],['Aspirasi',d.aspirasi],['Rapat',d.rapat],['Pengawasan',d.pengawasan]].map(x=>'<div class="stat">'+esc(x[0])+'<strong>'+esc(x[1]??"—")+'</strong></div>').join("")+'</div><div class="panel">Pilih buku administrasi atau modul BPD pada menu untuk mulai mengelola data.</div>'}catch(e){$("content").innerHTML='<div class="notice">'+esc(e.message)+'</div>'}}
 const LETTERHEAD={logo:"https://i.ibb.co/LXGCnxt6/logobpd.jpg",name:"BADAN PERMUSYAWARATAN DESA PEGANDEKAN",address:"Jl. Pegandekan, Kecamatan Kemangkon, Kabupaten Purbalingga",contact:"Telp/WA 083890199339",email:"official@bpd.pegandekan.my.id"};
 function officialPrint(title,bodyHtml){
@@ -88,6 +88,29 @@ function showLetterGenerator(){
  $("shareLetter").addEventListener("click",()=>{try{const x=doc(),v=x.v,msg=v.type+"\nNomor: "+v.number+"\nTanggal: "+letterDate(v.date)+"\nPerihal: "+v.subject+"\nKepada: "+v.to+"\n\nDokumen dibuat melalui SIP-BPD Desa Pegandekan. Lampirkan file PDF secara terpisah.";window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener")}catch(e){alert(e.message)}});
  $("saveLetter").addEventListener("click",()=>{try{const x=doc(),v=x.v;api("save",{token:TOKEN,module:"Buku1",data:{"Tanggal Catat":v.date,"Nomor Surat":v.number,"Tanggal Surat":v.date,"Hal / Isi Singkat":v.subject+" — "+v.to,"Tujuan":v.to,"Keterangan":"Generator surat | "+v.type+" | Sifat: "+v.nature+" | Penandatangan: "+v.signer+" ("+v.position+") | Isi: "+v.body}}).then(()=>{$("letterStatus").textContent="Surat berhasil dicatat pada Buku Agenda Surat Keluar. Simpan juga PDF untuk arsip.";$("letterStatus").classList.remove("hidden")}).catch(e=>{$("letterStatus").textContent=e.message;$("letterStatus").classList.remove("hidden")})}catch(e){$("letterStatus").textContent=e.message;$("letterStatus").classList.remove("hidden")}});
 }
+
+async function showDocumentArchive(){
+ setActive("DOCUMENTS");
+ $("content").innerHTML = "<h2>Arsip Dokumen BPD</h2><p>Unggah dokumen scan PDF/JPG/PNG, maksimum 6 MB.</p><div class='panel'><form id='docForm'><label>Kategori <select id='dc'><option>Surat Masuk</option><option>Surat Keluar</option><option>Berita Acara</option><option>Notulen Rapat</option><option>Dokumen Pengawasan</option><option>Dokumen Lainnya</option></select></label><label>Nomor dokumen <input id='dn'></label><label>Judul dokumen <input id='dt' required></label><label>File <input id='df' type='file' accept='.pdf,.jpg,.jpeg,.png' required></label><label>Keterangan <textarea id='dd'></textarea></label><button id='du' type='submit'>Unggah ke Google Drive</button><p id='ds'></p></form></div><div class='panel'><h3>Riwayat Dokumen</h3><div id='dh'>Memuat...</div></div>";
+ async function history(){
+  try{const d=await api("list",{token:TOKEN,module:"Dokumen"});$("dh").innerHTML=d.rows.length?d.rows.slice().reverse().map(r=>"<p>"+esc(r.values[1])+" · "+esc(r.values[2])+" · "+esc(r.values[4])+" — <a target='_blank' href='"+esc(r.values[5])+"'>Buka file</a></p>").join(""):"Belum ada dokumen."}
+  catch(e){$("dh").textContent=e.message}
+ }
+ $("docForm").addEventListener("submit",async e=>{
+  e.preventDefault();const file=$("df").files[0];if(!file)return;
+  if(file.size>6*1024*1024){$("ds").textContent="Ukuran maksimum 6 MB.";return}
+  if(!["application/pdf","image/jpeg","image/png"].includes(file.type)){$("ds").textContent="Format harus PDF, JPG, atau PNG.";return}
+  $("du").disabled=true;$("ds").textContent="Mengunggah...";
+  try{
+   const data=await new Promise((ok,no)=>{const rd=new FileReader();rd.onload=()=>ok(String(rd.result).split(",")[1]);rd.onerror=()=>no(new Error("File tidak terbaca"));rd.readAsDataURL(file)});
+   const out=await api("uploadDocument",{token:TOKEN,file:{name:file.name,mimeType:file.type,base64:data,category:$("dc").value,letterNumber:$("dn").value,title:$("dt").value,note:$("dd").value}});
+   $("ds").innerHTML="Berhasil diunggah. <a target='_blank' href='"+esc(out.url)+"'>Buka di Drive</a>";$("docForm").reset();await history();
+  }catch(err){$("ds").textContent=err.message}
+  finally{$("du").disabled=false}
+ });
+ await history();
+}
+
 async function openModule(mod,query=""){CURRENT=mod;setActive(mod);$("content").innerHTML="<p>Memuat data...</p>";try{const d=await api("list",{token:TOKEN,module:mod,search:query});const fields=d.fields||[];$("content").innerHTML='<h2>'+esc(d.title)+'</h2><p class="muted">Kelola data '+esc(d.title)+'</p><div class="toolbar"><button id="addBtn">＋ Tambah Data</button><input id="searchBox" placeholder="Cari data..." value="'+esc(query)+'"><button class="ghost" id="searchBtn">Cari</button><button class="ghost" id="reloadBtn">Muat ulang</button><button class="ghost" id="printBtn">Cetak</button><button class="ghost" id="pdfBtn">Unduh PDF</button><button class="ghost" id="shareBtn">Bagikan</button></div><div class="tablewrap"><table><thead><tr>'+d.headers.map(h=>'<th>'+esc(h)+'</th>').join("")+(d.canWrite||d.canDelete?'<th>Aksi</th>':"")+'</tr></thead><tbody>'+(d.rows.length?d.rows.map(r=>'<tr>'+r.values.map(v=>'<td>'+esc(v)+'</td>').join("")+(d.canWrite||d.canDelete?'<td>'+(d.canWrite?'<button class="ghost" data-edit="'+esc(r.id)+'">Ubah</button>':"")+(d.canDelete?'<button class="danger" data-delete="'+esc(r.id)+'">Hapus</button>':"")+'</td>':"")+'</tr>').join(""):'<tr><td class="empty" colspan="'+(d.headers.length+1)+'">Belum ada data.</td></tr>')+'</tbody></table></div>';
 if(d.canWrite)$("addBtn").addEventListener("click",()=>showEditor(mod,fields,null));
 $("searchBtn").addEventListener("click",()=>openModule(mod,$("searchBox").value));$("searchBox").addEventListener("keydown",e=>{if(e.key==="Enter")openModule(mod,e.target.value)});$("reloadBtn").addEventListener("click",()=>openModule(mod,query));$("printBtn").addEventListener("click",()=>{const table=$("content").querySelector(".tablewrap");officialPrint(d.title,table?table.innerHTML:"<p>Tidak ada data untuk dicetak.</p>")});$("pdfBtn").addEventListener("click",()=>{const table=$("content").querySelector(".tablewrap");officialPrint(d.title+" · PDF",table?table.innerHTML:"<p>Tidak ada data untuk dibuat PDF.</p>")});$("shareBtn").addEventListener("click",()=>shareCurrentDocument(d.title));
