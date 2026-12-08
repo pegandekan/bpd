@@ -133,6 +133,9 @@ function doPost(e) {
       case 'uploadPublicationMedia':
         data = apiUploadPublicationMedia(p.token, p.file || {});
         break;
+      case 'uploadMemberPhoto':
+        data = apiUploadMemberPhoto(p.token, p.file || {});
+        break;
       case 'delete':
         data = apiDelete(p.token, p.module, p.id);
         break;
@@ -784,6 +787,30 @@ function apiUploadDocument(token, fileData) {
   } finally {
     lock.releaseLock();
   }
+}
+
+
+function apiUploadMemberPhoto(token, fileData) {
+  const user = session_(token);
+  if (!canWrite_(user, 'Buku7')) throw new Error('Anda tidak memiliki izin mengubah profil anggota BPD.');
+  fileData = fileData || {};
+  const name = clean_(fileData.name || 'foto-anggota', 150);
+  const mime = String(fileData.mimeType || '').toLowerCase();
+  const allowed = ['image/jpeg', 'image/png', 'image/webp'];
+  if (!allowed.includes(mime)) throw new Error('Format foto harus JPG, PNG, atau WebP.');
+  const encoded = String(fileData.base64 || '');
+  if (!encoded || encoded.length > 7000000) throw new Error('Foto kosong atau melebihi batas 5 MB.');
+  const bytes = Utilities.base64Decode(encoded);
+  if (!bytes.length || bytes.length > 5 * 1024 * 1024) throw new Error('Ukuran foto maksimum 5 MB.');
+  const safeName = name.replace(/[\\/:*?"<>|]/g, '_');
+  const stamp = Utilities.formatDate(new Date(), APP.TZ, 'yyyyMMdd_HHmmss');
+  const folder = DriveApp.getFolderById('1Bq7tW8aHRBS5kJtXfpXNKg7U3q8U4O4G');
+  const driveFile = folder.createFile(Utilities.newBlob(bytes, mime, 'Foto_Anggota_BPD_' + stamp + '_' + safeName));
+  driveFile.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  driveFile.setDescription('Foto profil anggota BPD SIP-BPD | Diunggah oleh ' + user.nama);
+  const url = 'https://drive.google.com/uc?export=view&id=' + driveFile.getId();
+  audit_(user, 'UPLOAD', 'Buku7', driveFile.getId(), 'Unggah foto profil anggota: ' + driveFile.getName());
+  return { id: driveFile.getId(), name: driveFile.getName(), url: url };
 }
 
 function apiUploadPublicationMedia(token, fileData) {
