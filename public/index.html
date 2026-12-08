@@ -26,7 +26,42 @@
     .cta{background:var(--navy);color:#fff;padding:42px;border-radius:15px;display:flex;align-items:center;justify-content:space-between;gap:30px}.cta h2{margin:0 0 7px;font-size:24px}.cta p{margin:0;color:#c9d9e8;font-size:13px}.cta .btn{white-space:nowrap}
     footer{background:#092541;color:#c8d8e7;padding:35px 0 22px}.footer-grid{display:flex;justify-content:space-between;gap:30px}.footer-brand{display:flex;align-items:center;gap:12px}.footer-brand img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:50%;padding:4px}.footer-brand b{display:block;color:#fff}.footer-brand small{font-size:11px;color:#a9bfd3}.footer-copy{font-size:11px;color:#9eb4c9;text-align:right;align-self:end}
     @media(max-width:850px){.navlinks{gap:14px}.hero-grid{gap:25px}.about-grid{gap:25px}}@media(max-width:700px){.install-btn[hidden]{display:none}.container{width:min(100% - 30px,560px)}.topline .container{justify-content:center;text-align:center}.topline .container span:last-child{display:none}.nav{min-height:68px}.brand{min-width:0}.brand img{width:42px;height:42px}.brand strong{font-size:15px}.brand small{font-size:10px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;padding:14px 20px 20px;border-bottom:1px solid var(--line);box-shadow:0 12px 20px #102f4d15;flex-direction:column;align-items:stretch;gap:0}.navlinks.open{display:flex}.navlinks a{padding:11px 4px}.navlinks .nav-cta{text-align:center;margin-top:7px}.hero-grid{grid-template-columns:1fr;padding:54px 0 65px;gap:24px}.hero h1{font-size:38px}.hero-mark{min-height:0;display:none}.quickgrid{grid-template-columns:1fr}.quickitem{padding:15px 19px}.quickitem+.quickitem{border-left:0;border-top:1px solid var(--line)}section{padding:58px 0}.about-grid{grid-template-columns:1fr}.function-grid,.public-grid{grid-template-columns:1fr}.cta{padding:27px;display:block}.cta .btn{margin-top:18px}.footer-grid{display:block}.footer-copy{text-align:left;margin-top:22px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-  </style>
+  
+    /* Penyempurnaan header dan tipografi layar ponsel */
+    @media(max-width:700px){
+      .nav{gap:8px;min-height:64px}
+      .brand{flex:1;min-width:0;gap:8px}
+      .brand img{width:37px;height:37px;flex:0 0 37px}
+      .brand span{min-width:0}
+      .brand strong{font-size:13px;line-height:1.2;white-space:nowrap;letter-spacing:-.2px}
+      .brand small{font-size:9px;line-height:1.25;white-space:normal;margin-top:3px}
+      .install-action{flex:0 0 auto;gap:5px;padding:6px 8px;font-size:10px;border-radius:8px}
+      .install-action img{width:21px;height:21px}
+      .menu-btn{flex:0 0 38px;width:38px;height:36px;padding:5px;font-size:19px}
+      .navlinks{top:64px}
+      .hero h1{font-size:clamp(29px,8vw,36px);line-height:1.16;letter-spacing:-.8px}
+      .hero p{font-size:14px;line-height:1.6}
+      .eyebrow,.kicker{font-size:10px;letter-spacing:1.2px}
+      .btn{font-size:12px;padding:10px 14px}
+      .section-head h2{font-size:clamp(23px,6vw,29px);line-height:1.22}
+      .section-head p,.about-panel p{font-size:13px;line-height:1.6}
+      .quickitem b{font-size:13px}
+      .quickitem span,.function-card p,.public-card p{font-size:12px;line-height:1.55}
+      .function-card h3,.public-card h3{font-size:14px;line-height:1.35}
+      .cta h2{font-size:20px;line-height:1.25}
+      .cta p{font-size:12px;line-height:1.55}
+      .footer-brand b{font-size:13px}
+      .footer-brand small,.footer-copy{font-size:10px;line-height:1.5}
+    }
+    @media(max-width:380px){
+      .brand strong{font-size:11px}
+      .brand small{font-size:8px}
+      .install-action{padding:5px 6px;font-size:9px;gap:4px}
+      .install-action img{width:19px;height:19px}
+      .menu-btn{flex-basis:34px;width:34px}
+    }
+
+</style>
 </head>
 <body>
   <div class="topline"><div class="container"><span>BADAN PERMUSYAWARATAN DESA PEGANDEKAN · KABUPATEN PURBALINGGA</span><span>Sistem Informasi Badan Permusyawaratan Desa</span></div></div>
