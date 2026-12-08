@@ -562,6 +562,17 @@ function apiList(token, moduleName, searchText) {
  * Unggah scan dokumen ke folder arsip Drive BPD dan catat metadata pada sheet Dokumen.
  * Akses file mengikuti izin folder Drive; aplikasi tidak membuat file menjadi publik.
  */
+/**
+ * Jalankan sekali dari editor Apps Script untuk memberi izin Drive
+ * dan memastikan akun eksekusi dapat membuka folder arsip tujuan.
+ */
+function authorizeDriveArchive() {
+  const folder = DriveApp.getFolderById('1Bq7tW8aHRBS5kJtXfpXNKg7U3q8U4O4G');
+  const result = 'Akses folder arsip SIP-BPD siap: ' + folder.getName();
+  Logger.log(result);
+  return result;
+}
+
 function apiUploadDocument(token, fileData) {
   const user = session_(token);
   if (!canWrite_(user, 'Dokumen')) throw new Error('Anda tidak memiliki izin mengunggah dokumen.');
