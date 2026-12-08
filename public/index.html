@@ -68,7 +68,7 @@
     .public-member-groups{display:grid;gap:25px}.public-member-group h3{display:flex;align-items:center;gap:10px;color:var(--navy);font-size:18px;margin:0 0 14px}.public-member-group h3:before{content:"";width:5px;height:22px;border-radius:5px;background:var(--gold)}.public-member-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.public-member-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 8px 24px #10365f0b;min-width:0}.public-member-top{display:flex;align-items:center;gap:13px}.public-member-photo{width:66px;height:66px;flex:0 0 66px;border-radius:16px;object-fit:cover;background:var(--pale)}.public-member-avatar{display:grid;place-items:center;color:var(--blue);font-size:28px}.public-member-name{font-size:16px;color:var(--navy);font-weight:800;line-height:1.3}.public-member-role{font-size:12px;color:var(--blue2);font-weight:750;margin-top:4px}.public-member-tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.public-member-tag{background:#edf4fa;color:#315777;border-radius:99px;padding:5px 9px;font-size:10px;font-weight:750}.public-member-contact{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:13px}.public-member-contact a{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:750;color:var(--blue);background:#f5f8fb;padding:8px 10px;border-radius:8px;overflow-wrap:anywhere}.public-member-contact a:hover{background:#e8f1f9}.member-public-empty{grid-column:1/-1}@media(max-width:850px){.public-member-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.public-member-grid{grid-template-columns:1fr}.public-member-card{padding:17px}}
 </style>
 </head>
-<body>
+<body data-page="home">
   <div class="topline"><div class="container"><span>BADAN PERMUSYAWARATAN DESA PEGANDEKAN · KABUPATEN PURBALINGGA</span><span>Sistem Informasi Badan Permusyawaratan Desa</span></div></div>
   <header>
     <div class="container nav">
@@ -78,92 +78,10 @@
       </a>
       <button class="install-action" id="installBtn" type="button" aria-label="Pasang SIP-BPD"><img src="https://i.ibb.co/LXGCnxt6/logobpd.jpg?v=20261208-2" alt=""><span>Pasang Aplikasi</span></button>
       <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
-      <nav class="navlinks" id="navLinks" aria-label="Navigasi utama">
-        <a href="#beranda">Beranda</a><a href="#profil">Profil BPD</a><a href="#fungsi">Tugas & Fungsi</a><a href="#kegiatan">Kegiatan</a><a href="#informasi">Informasi Desa</a><a class="nav-cta" href="#akses">Akses SIP-BPD</a>
-      </nav>
+      <nav class="navlinks" id="navLinks" aria-label="Navigasi utama"><a href="/index.html" data-page="home">Beranda</a><a href="/profil.html" data-page="profil">Profil BPD</a><a href="/tugas-fungsi.html" data-page="fungsi">Tugas &amp; Fungsi</a><a href="/kegiatan.html" data-page="kegiatan">Kegiatan</a><a href="/informasi.html" data-page="informasi">Informasi Desa</a><a class="nav-cta" href="/app.html">Akses SIP-BPD</a></nav>
     </div>
   </header>
-  <main>
-    <section class="hero" id="beranda">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">Transparansi · Aspirasi · Pengawasan</div>
-          <h1>Suara Masyarakat, Bagian dari Pembangunan Desa</h1>
-          <p>Selamat datang di Sistem Informasi Badan Permusyawaratan Desa Pegandekan. Media informasi kelembagaan untuk mendukung komunikasi, penyaluran aspirasi, dan pelaksanaan fungsi BPD.</p>
-          <div class="actions"><a class="btn btn-light" href="#profil">Mengenal BPD</a><a class="btn btn-outline" href="#informasi">Lihat Informasi</a></div>
-        </div>
-        <div class="hero-mark"><img src="https://i.ibb.co/LXGCnxt6/logobpd.jpg?v=20261208-2" alt="Lambang BPD Desa Pegandekan"></div>
-      </div>
-    </section>
-    <div class="container quickbar">
-      <div class="quickgrid">
-        <div class="quickitem"><div class="quickicon">⌂</div><div><b>Desa Pegandekan</b><span>Kecamatan Kemangkon</span></div></div>
-        <div class="quickitem"><div class="quickicon">▤</div><div><b>Kabupaten Purbalingga</b><span>Provinsi Jawa Tengah</span></div></div>
-        <div class="quickitem"><div class="quickicon">◎</div><div><b>Ruang Aspirasi</b><span>Partisipasi masyarakat desa</span></div></div>
-      </div>
-    </div>
-    <section id="profil">
-      <div class="container about-grid">
-        <div class="section-head">
-          <div class="kicker">Profil kelembagaan</div>
-          <h2>Mengenal Badan Permusyawaratan Desa</h2>
-          <p>BPD merupakan lembaga yang melaksanakan fungsi pemerintahan desa dengan keterwakilan masyarakat desa. BPD menjadi mitra pemerintah desa dalam penyelenggaraan pemerintahan desa sesuai ketentuan peraturan perundang-undangan.</p>
-        </div>
-        <div class="about-panel">
-          <h3>SIP-BPD Desa Pegandekan</h3>
-          <p>Portal ini disiapkan sebagai pusat informasi kegiatan dan administrasi BPD, sekaligus sarana untuk memperkuat keterbukaan informasi serta komunikasi informasi kelembagaan BPD serta informasi umum Desa Pegandekan.</p>
-          <div class="about-note">Data profil, susunan keanggotaan, masa jabatan, dan dokumentasi resmi akan ditampilkan setelah diverifikasi dan dimasukkan oleh pengelola.</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="profil-anggota" class="member-public-section" style="background:#f5f8fb">
-      <div class="container">
-        <div class="section-head"><div class="kicker">Profil kelembagaan</div><h2>Profil Anggota BPD</h2><p>Susunan anggota Badan Permusyawaratan Desa Pegandekan berdasarkan wilayah keterwakilan.</p></div>
-        <div id="publicMembers" class="public-member-groups"><div class="empty-state"><strong>Memuat profil anggota...</strong><p>Data anggota BPD akan ditampilkan di sini.</p></div></div>
-      </div>
-    </section>
-    <section id="fungsi" style="background:#f5f8fb">
-      <div class="container">
-        <div class="section-head"><div class="kicker">Peran BPD</div><h2>Tugas dan Fungsi Utama</h2><p>Pelaksanaan fungsi BPD berpedoman pada peraturan perundang-undangan dan ketentuan yang berlaku.</p></div>
-        <div class="function-grid">
-          <article class="function-card"><div class="num">01</div><h3>Membahas dan Menyepakati</h3><p>Membahas rancangan peraturan desa bersama kepala desa sesuai mekanisme yang ditetapkan.</p></article>
-          <article class="function-card"><div class="num">02</div><h3>Menampung Aspirasi</h3><p>Menggali, menampung, mengelola, dan menyalurkan aspirasi masyarakat desa.</p></article>
-          <article class="function-card"><div class="num">03</div><h3>Melaksanakan Pengawasan</h3><p>Melakukan pengawasan terhadap kinerja kepala desa sesuai kewenangan BPD.</p></article>
-        </div>
-      </div>
-    </section>
-    <section class="activities" id="aspirasi">
-      <div class="container">
-        <div class="aspirasi-callout">
-          <div><div class="kicker">Ruang partisipasi warga</div><h2>Sampaikan Aspirasi kepada BPD</h2><p>Gunakan halaman khusus aspirasi untuk menyampaikan usulan, masukan, atau pengaduan kepada BPD Desa Pegandekan. Pengisian formulir dilakukan secara mandiri dan data tidak ditampilkan di halaman publik.</p></div>
-          <a class="btn btn-light" href="/aspirasi.html">Buka Form Aspirasi <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </section>
-    <section class="activities" id="kegiatan">
-      <div class="container">
-        <div class="section-head"><div class="kicker">Publikasi</div><h2>Berita dan Kegiatan BPD</h2><p>Dokumentasi rapat, musyawarah, pengawasan, dan kegiatan kelembagaan BPD Desa Pegandekan.</p></div>
-        <div id="publicationsList" class="public-grid"><div class="empty-state"><strong>Memuat publikasi...</strong><p>Berita dan informasi resmi BPD Desa Pegandekan.</p></div></div>
-      </div>
-    </section>
-    <section id="informasi">
-      <div class="container">
-        <div class="section-head"><div class="kicker">Informasi wilayah</div><h2>Informasi Desa Pegandekan</h2><p>Informasi umum Desa Pegandekan dan publikasi kelembagaan BPD yang relevan bagi masyarakat.</p></div>
-        <div class="public-grid">
-          <article class="public-card"><div class="symbol">▣</div><h3>Peraturan dan Keputusan</h3><p>Dokumen peraturan desa, keputusan BPD, dan hasil kesepakatan yang telah ditetapkan untuk dipublikasikan.</p></article>
-          <article class="public-card"><div class="symbol">▤</div><h3>Agenda dan Risalah</h3><p>Informasi agenda rapat, musyawarah, dan ringkasan hasil kegiatan yang dapat diumumkan.</p></article>
-          <article class="public-card"><div class="symbol">▧</div><h3>Laporan dan Dokumentasi</h3><p>Publikasi laporan kegiatan serta dokumentasi pelaksanaan tugas dan fungsi BPD.</p></article>
-        </div>
-        <div class="empty-state" style="margin-top:18px"><strong>Dokumen publik belum dipublikasikan</strong><p>Dokumen akan ditambahkan setelah diperiksa, disetujui untuk dipublikasikan, dan diunggah oleh administrator.</p></div>
-      </div>
-    </section>
-    <section id="akses" style="padding-top:0">
-      <div class="container">
-        <div class="cta"><div><h2>Portal Administrasi SIP-BPD</h2><p>Area kerja internal untuk pengelolaan administrasi, data kegiatan, rapat, aspirasi, dan buku-buku BPD.</p></div><a class="btn btn-light" href="/app.html">Masuk Area Anggota BPD</a></div>
-      </div>
-    </section>
-  </main>
+  <main><section class="hero"><div class="container hero-grid"><div><div class="eyebrow">Transparansi · Aspirasi · Pengawasan</div><h1>Suara Masyarakat, Bagian dari Pembangunan Desa</h1><p>Selamat datang di portal informasi Badan Permusyawaratan Desa Pegandekan. Temukan profil kelembagaan, tugas dan fungsi, kegiatan, serta informasi publik melalui halaman yang tersusun rapi.</p><div class="actions"><a class="btn btn-light" href="/profil.html">Jelajahi Profil BPD</a><a class="btn btn-outline" href="/aspirasi.html">Sampaikan Aspirasi</a></div></div><div class="hero-mark"><img src="https://i.ibb.co/LXGCnxt6/logobpd.jpg" alt="Logo BPD"></div></div></section><section style="padding-top:34px"><div class="container"><div class="section-head"><div class="kicker">Jelajahi portal</div><h2>Informasi BPD dalam halaman tersendiri</h2><p>Pilih bagian yang ingin dibaca. Setiap menu membuka halaman mandiri agar informasi lebih fokus, mudah ditemukan, dan nyaman diakses melalui HP maupun komputer.</p></div><div class="function-grid"><a class="function-card" href="/profil.html"><div class="num">01</div><h3>Profil Kelembagaan</h3><p>Profil BPD dan kartu anggota berdasarkan wilayah dusun.</p></a><a class="function-card" href="/tugas-fungsi.html"><div class="num">02</div><h3>Tugas &amp; Fungsi</h3><p>Peran dan kewenangan BPD.</p></a><a class="function-card" href="/kegiatan.html"><div class="num">03</div><h3>Berita &amp; Kegiatan</h3><p>Publikasi rapat, musyawarah, dan dokumentasi.</p></a><a class="function-card" href="/informasi.html"><div class="num">04</div><h3>Informasi Desa</h3><p>Informasi wilayah, dokumen, dan informasi publik.</p></a><a class="function-card" href="/aspirasi.html"><div class="num">05</div><h3>Ruang Aspirasi</h3><p>Sampaikan usulan dan masukan kepada BPD.</p></a><a class="function-card" href="/app.html"><div class="num">06</div><h3>Area Anggota BPD</h3><p>Masuk ke sistem administrasi internal.</p></a></div></div></section></main>
   <a class="aspirasi-fab" href="/aspirasi.html" aria-label="Buka formulir aspirasi">✉ <span>Sampaikan Aspirasi</span></a>
   <footer>
     <div class="container footer-grid">
@@ -175,30 +93,31 @@
     (function(){
       var button=document.getElementById('menuBtn');
       var nav=document.getElementById('navLinks');
-      button.addEventListener('click',function(){
+      if(button&&nav)button.addEventListener('click',function(){
         var open=nav.classList.toggle('open');
         button.setAttribute('aria-expanded',String(open));
         button.textContent=open?'×':'☰';
       });
-      nav.querySelectorAll('a').forEach(function(link){
+      if(nav)nav.querySelectorAll('a').forEach(function(link){
         link.addEventListener('click',function(){
           nav.classList.remove('open');
           button.setAttribute('aria-expanded','false');
           button.textContent='☰';
         });
       });
-      document.getElementById('year').textContent=new Date().getFullYear();
+      var yearNode=document.getElementById('year');if(yearNode)yearNode.textContent=new Date().getFullYear();
       var installPrompt=null,installBtn=document.getElementById("installBtn");
       function standaloneMode(){return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true}
-      function updateInstallButton(){if(standaloneMode()){installBtn.querySelector("span").textContent="Aplikasi Terpasang";installBtn.disabled=true}}
+      function updateInstallButton(){if(installBtn&&standaloneMode()){installBtn.querySelector("span").textContent="Aplikasi Terpasang";installBtn.disabled=true}}
       window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();installPrompt=e;});
-      installBtn.addEventListener("click",async function(){
+      if(installBtn)installBtn.addEventListener("click",async function(){
         if(standaloneMode())return;
         if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;updateInstallButton();return}
         alert("Untuk memasang SIP-BPD:\\n• Android/Chrome: buka menu ⋮ lalu pilih 'Instal aplikasi' atau 'Tambahkan ke layar utama'.\\n• iPhone/iPad: buka melalui Safari, tekan tombol Bagikan, lalu pilih 'Add to Home Screen'.\\n• Komputer: gunakan ikon instal di sisi kanan kolom alamat browser jika tersedia.");
       });
       window.addEventListener("appinstalled",updateInstallButton);updateInstallButton();
       async function loadPublications(){
+        if(!document.getElementById('publicationsList'))return;
         var target=document.getElementById("publicationsList");
         try{
           var response=await fetch("/api",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"getPublications",payload:{}})});
@@ -217,6 +136,7 @@
       }
 
       async function loadPublicMembers(){
+        if(!document.getElementById('publicMembers'))return;
         var target=document.getElementById("publicMembers");
         try{
           var response=await fetch("/api",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"getPublicMembers",payload:{}})});
@@ -254,6 +174,7 @@
           document.title=(c.nama_aplikasi||"SIP-BPD")+" | "+(c.desa||"Desa Pegandekan");
         }catch(error){console.warn("Konfigurasi website:",error)}
       }
+      var active=document.body.getAttribute("data-page");document.querySelectorAll(".navlinks a[data-page]").forEach(function(a){if(a.getAttribute("data-page")===active){a.setAttribute("aria-current","page");a.style.color="#15558c";a.style.fontWeight="850"}});
       loadSiteConfig();
       loadPublications();
       loadPublicMembers();
