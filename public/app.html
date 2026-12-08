@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#123e70">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="/manifest.webmanifest"><title>Login SIP-BPD Desa Pegandekan</title>
-<link rel="icon" type="image/jpeg" href="https://i.ibb.co/LXGCnxt6/logobpd.jpg"><link rel="apple-touch-icon" href="https://i.ibb.co/LXGCnxt6/logobpd.jpg">
+<link rel="icon" type="image/jpeg" href="https://i.ibb.co/LXGCnxt6/logobpd.jpg?v=20261208-2"><link rel="apple-touch-icon" href="https://i.ibb.co/LXGCnxt6/logobpd.jpg?v=20261208-2">
 <style>
 :root{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#18263b;background:#f2f6fb;font-synthesis:none}
 *{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:8px;background:#174f82;color:white;padding:10px 14px;font-weight:650}button:disabled{opacity:.55;cursor:not-allowed}.ghost{background:#e8eff7;color:#23466c}.danger{background:#a83232}.hidden{display:none!important}
@@ -68,13 +68,13 @@ main{min-width:0}
 </style></head>
 <body>
 <div id="loginView" class="login-wrap"><form id="loginForm" class="login-card">
-<img class="logo" src="https://i.ibb.co/LXGCnxt6/logobpd.jpg" alt="Logo BPD"><h1>SIP-BPD Pegandekan</h1><p>Portal administrasi internal Badan Permusyawaratan Desa</p>
+<img class="logo" src="https://i.ibb.co/LXGCnxt6/logobpd.jpg?v=20261208-2" alt="Logo BPD"><h1>SIP-BPD Pegandekan</h1><p>Portal administrasi internal Badan Permusyawaratan Desa</p>
 <label for="username">Username</label><input id="username" autocomplete="username" required>
 <label for="password">Password</label><div class="password-field"><input id="password" type="password" autocomplete="current-password" required><button type="button" class="toggle-password" data-target="password" aria-label="Tampilkan password" title="Tampilkan password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
 <button id="loginBtn">Masuk ke SIP-BPD</button><div id="loginError" class="error" role="alert"></div>
 </form></div>
 <div id="appView" class="appView hidden">
-<header><button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Buka navigasi" aria-expanded="false" style="display:none">☰</button><div class="brand"><img src="https://i.ibb.co/LXGCnxt6/logobpd.jpg" alt=""><div><b>SIP-BPD DESA PEGANDEKAN</b><small>Kecamatan Kemangkon · Kabupaten Purbalingga</small></div></div><div class="userbar"><button type="button" id="installAppBtn" class="ghost" hidden>＋ Pasang</button><span id="who"></span><button class="ghost" id="logoutBtn">Keluar</button></div></header>
+<header><button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Buka navigasi" aria-expanded="false" style="display:none">☰</button><div class="brand"><img src="https://i.ibb.co/LXGCnxt6/logobpd.jpg?v=20261208-2" alt=""><div><b>SIP-BPD DESA PEGANDEKAN</b><small>Kecamatan Kemangkon · Kabupaten Purbalingga</small></div></div><div class="userbar"><button type="button" id="installAppBtn" class="ghost" hidden>＋ Pasang</button><span id="who"></span><button class="ghost" id="logoutBtn">Keluar</button></div></header>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div><div class="layout"><aside id="sidebar"><button data-home class="active"><span class="nav-icon"></span><span>Ringkasan</span></button><button id="letterNav" class="ghost"><span class="nav-icon"></span><span>Generator Surat</span></button><button id="documentNav" class="ghost"><span class="nav-icon"></span><span>Arsip Dokumen</span></button><h3>Buku Administrasi</h3><div id="bookNav"></div><h3>Modul BPD</h3><div id="moduleNav"></div><h3>Akun</h3><button id="passwordNav" class="ghost"><span class="nav-icon"></span><span>Ganti Password</span></button></aside><main id="content"><h2>Dashboard SIP-BPD</h2></main></div>
 </div>
 <script>
@@ -102,7 +102,7 @@ $("sidebar").querySelectorAll("[data-module]").forEach(b=>b.addEventListener("cl
 function setActive(mod){$("sidebar").querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.module===mod||(!mod&&b.hasAttribute("data-home"))))}
 $("sidebar").querySelector("[data-home]").addEventListener("click",home);$("letterNav").addEventListener("click",showLetterGenerator);$("documentNav").addEventListener("click",showDocumentArchive);$("passwordNav").addEventListener("click",()=>{setActive("");showPasswordForm(false)});
 async function home(){setActive("");try{const d=await api("dashboard",{token:TOKEN});$("content").innerHTML='<h2>Dashboard SIP-BPD</h2><p class="muted">Ringkasan administrasi internal BPD Desa Pegandekan</p><div class="stats">'+[['Anggota BPD',d.anggota],['Surat Masuk',d.suratMasuk],['Surat Keluar',d.suratKeluar],['Aspirasi',d.aspirasi],['Rapat',d.rapat],['Pengawasan',d.pengawasan]].map(x=>'<div class="stat">'+esc(x[0])+'<strong>'+esc(x[1]??"—")+'</strong></div>').join("")+'</div><div class="panel">Pilih buku administrasi atau modul BPD pada menu untuk mulai mengelola data.</div>'}catch(e){$("content").innerHTML='<div class="notice">'+esc(e.message)+'</div>'}}
-const LETTERHEAD={logo:"https://i.ibb.co/LXGCnxt6/logobpd.jpg",name:"BADAN PERMUSYAWARATAN DESA PEGANDEKAN",address:"Jl. Pegandekan, Kecamatan Kemangkon, Kabupaten Purbalingga",contact:"Telp/WA 083890199339",email:"official@bpd.pegandekan.my.id"};
+const LETTERHEAD={logo:"https://i.ibb.co/LXGCnxt6/logobpd.jpg?v=20261208-2",name:"BADAN PERMUSYAWARATAN DESA PEGANDEKAN",address:"Jl. Pegandekan, Kecamatan Kemangkon, Kabupaten Purbalingga",contact:"Telp/WA 083890199339",email:"official@bpd.pegandekan.my.id"};
 function officialPrint(title,bodyHtml){
  const w=window.open("","_blank","width=1000,height=800");
  if(!w){alert("Izinkan pop-up untuk mencetak atau membuat PDF.");return}
