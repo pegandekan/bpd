@@ -689,7 +689,8 @@ function apiUploadPublicationMedia(token, fileData) {
   driveFile.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
   driveFile.setDescription('Media publikasi SIP-BPD | ' + kind + ' | Diunggah oleh ' + user.nama);
   audit_(user, 'UPLOAD', 'Publikasi', driveFile.getId(), 'Unggah ' + kind + ': ' + driveFile.getName());
-  return {url: driveFile.getUrl(), name: driveFile.getName(), mimeType: mime, kind: kind};
+  const mediaUrl = kind === 'image' ? 'https://drive.google.com/uc?export=view&id=' + driveFile.getId() : kind === 'video' ? 'https://drive.google.com/uc?export=download&id=' + driveFile.getId() : driveFile.getUrl();
+  return {url: mediaUrl, name: driveFile.getName(), mimeType: mime, kind: kind};
 }
 
 function apiNextLetterNumber(token, year, prefix) {
