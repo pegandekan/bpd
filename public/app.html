@@ -185,7 +185,7 @@ function officialPrint(title,bodyHtml,orientation="portrait"){
  const w=window.open("","_blank",landscape?"width=1200,height=850":"width=900,height=1100");
  if(!w){alert("Izinkan pop-up untuk mencetak atau membuat PDF.");return}
  w.document.open();
- w.document.write(\`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>\${esc(title)}</title><style>
+ w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${esc(title)}</title><style>
  *{box-sizing:border-box}body{font:10pt Arial,sans-serif;color:#111;margin:16mm}
  header{display:flex;align-items:center;gap:14px;border-bottom:3px double #111;padding-bottom:10px;margin-bottom:16px}
  header img{width:76px;height:76px;object-fit:contain}header .identity{text-align:center;flex:1}
@@ -198,9 +198,9 @@ function officialPrint(title,bodyHtml,orientation="portrait"){
  .print-content th,.print-content td{border:1px solid #555;padding:5px;vertical-align:top;overflow-wrap:anywhere}
  .print-content img{max-width:70px;max-height:85px;object-fit:contain}
  footer{margin-top:22px;font-size:8pt;text-align:center;border-top:1px solid #aaa;padding-top:6px}
- @page{size:A4 \${landscape?"landscape":"portrait"};margin:12mm}
+ @page{size:A4 ${landscape?"landscape":"portrait"};margin:12mm}
  @media print{body{margin:0}button,.member-card-actions{display:none!important}thead{display:table-header-group}tr{break-inside:avoid}table{break-inside:auto}.doc-title{break-after:avoid}}
- </style></head><body><header><img src="\${esc(LETTERHEAD.logo)}" alt="Logo BPD"><div class="identity"><h1>\${esc(LETTERHEAD.name)}</h1><p>\${esc(LETTERHEAD.region)}</p><p>\${esc(LETTERHEAD.address)}</p><p>\${esc(LETTERHEAD.contact)} · Email: \${esc(LETTERHEAD.email)}</p><p>Website: \${esc(LETTERHEAD.website)}</p></div></header><div class="doc-title">\${esc(title)}</div><main class="print-content">\${bodyHtml}</main><footer>Dokumen administrasi Badan Permusyawaratan Desa Pegandekan</footer><script>window.onload=function(){setTimeout(function(){window.print()},350)};<\/script></body></html>\`);
+ </style></head><body><header><img src="${esc(LETTERHEAD.logo)}" alt="Logo BPD"><div class="identity"><h1>${esc(LETTERHEAD.name)}</h1><p>${esc(LETTERHEAD.region)}</p><p>${esc(LETTERHEAD.address)}</p><p>${esc(LETTERHEAD.contact)} · Email: ${esc(LETTERHEAD.email)}</p><p>Website: ${esc(LETTERHEAD.website)}</p></div></header><div class="doc-title">${esc(title)}</div><main class="print-content">${bodyHtml}</main><footer>Dokumen administrasi Badan Permusyawaratan Desa Pegandekan</footer><script>window.onload=function(){setTimeout(function(){window.print()},350)};<\/script></body></html>\`);
  w.document.close();
 }
 function shareCurrentDocument(title){
@@ -338,4 +338,4 @@ api("getPublicConfig",{}).then(c=>{APP_CONFIG=c||{};applyLetterheadConfig()}).ca
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(e=>console.warn("PWA service worker:",e)));
 
 $("logoutBtn").addEventListener("click",async()=>{try{await api("logout",{token:TOKEN})}catch(e){}TOKEN="";USER=null;location.reload()});
-</script></body></html>
+undefined</body></html>
