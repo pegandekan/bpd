@@ -26,7 +26,7 @@ const CORE = {
   TindakLanjut: ['ID', 'Tanggal', 'Sumber', 'Uraian', 'PenanggungJawab', 'TargetSelesai', 'Status', 'Catatan', 'DibuatOleh', 'DibuatPada'],
   Pengawasan: ['ID', 'Tanggal', 'Bidang', 'ObjekPengawasan', 'Temuan', 'Rekomendasi', 'TanggapanPemdes', 'Status', 'DibuatOleh', 'DibuatPada'],
   Dokumen: ['ID', 'Tanggal', 'Kategori', 'NomorDokumen', 'Judul', 'URL', 'Keterangan', 'DibuatOleh', 'DibuatPada'],
-  Publikasi: ['ID', 'Tanggal', 'Kategori', 'Judul', 'Ringkasan', 'Isi', 'GambarURL', 'LinkURL', 'StatusPublikasi', 'DibuatOleh', 'DibuatPada'],
+  Publikasi: ['ID', 'Tanggal', 'Kategori', 'Judul', 'Ringkasan', 'Isi', 'GambarURL', 'LinkURL', 'StatusPublikasi', 'DibuatOleh', 'DibuatPada', 'VideoURL', 'FileURL', 'FileNama'],
   AuditLog: ['Waktu', 'UserID', 'Nama', 'Aksi', 'Modul', 'RecordID', 'Detail']
 };
 
@@ -54,7 +54,7 @@ const MODULE_FIELDS = {
   TindakLanjut: [['Tanggal','date'],['Sumber','text'],['Uraian','textarea'],['PenanggungJawab','text'],['TargetSelesai','date'],['Status','select',['Belum Diproses','Dalam Proses','Selesai','Tertunda']],['Catatan','textarea']],
   Pengawasan: [['Tanggal','date'],['Bidang','text'],['ObjekPengawasan','text'],['Temuan','textarea'],['Rekomendasi','textarea'],['TanggapanPemdes','textarea'],['Status','text']],
   Dokumen: [['Tanggal','date'],['Kategori','text'],['NomorDokumen','text'],['Judul','text'],['URL','url'],['Keterangan','textarea']],
-  Publikasi: [['Tanggal','date'],['Kategori','select',['Berita','Kegiatan BPD','Kegiatan Desa','Pengumuman','Peraturan/Keputusan','Informasi Lainnya']],['Judul','text'],['Ringkasan','textarea'],['Isi','textarea'],['GambarURL','url'],['LinkURL','url'],['StatusPublikasi','select',['Draft','Terbit']]]
+  Publikasi: [['Tanggal','date'],['Kategori','select',['Berita','Kegiatan BPD','Kegiatan Desa','Pengumuman','Peraturan/Keputusan','Informasi Lainnya']],['Judul','text'],['Ringkasan','textarea'],['Isi','textarea'],['GambarURL','url'],['LinkURL','url'],['StatusPublikasi','select',['Draft','Terbit']],['VideoURL','url'],['FileURL','url'],['FileNama','text']]
 };
 
 /* ========================= WEB APP ========================= */
@@ -74,7 +74,7 @@ function doGet() {
 function doPost(e) {
   try {
     const raw = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
-    if (raw.length > 12000000) throw new Error('Permintaan terlalu besar. Ukuran unggahan maksimum 6 MB.');
+    if (raw.length > 30000000) throw new Error('Permintaan terlalu besar. Ukuran unggahan maksimum 20 MB.');
     const request = JSON.parse(raw);
     if (!request || typeof request !== 'object' || Array.isArray(request)) {
       throw new Error('Format permintaan tidak valid.');
@@ -108,6 +108,9 @@ function doPost(e) {
         break;
       case 'uploadDocument':
         data = apiUploadDocument(p.token, p.file || {});
+        break;
+      case 'uploadPublicationMedia':
+        data = apiUploadPublicationMedia(p.token, p.file || {});
         break;
       case 'delete':
         data = apiDelete(p.token, p.module, p.id);
@@ -507,14 +510,17 @@ function apiPublicationsPublic() {
   const sh = sheet_('Publikasi');
   const last = sh.getLastRow();
   if (last < 2) return { items: [] };
-  const values = sh.getRange(2, 1, last - 1, 11).getDisplayValues();
+  const values = sh.getRange(2, 1, last - 1, 14).getDisplayValues();
   const items = values.filter(function (r) {
     return String(r[8] || '').trim().toLowerCase() === 'terbit' && r[3];
   }).map(function (r) {
     return {
       date: r[1], category: r[2], title: r[3], summary: r[4],
       body: r[5], image: /^https:\/\//i.test(r[6]) ? r[6] : '',
-      link: /^https:\/\//i.test(r[7]) ? r[7] : ''
+      link: /^https:\/\//i.test(r[7]) ? r[7] : '',
+      video: /^https:\/\//i.test(r[11]) ? r[11] : '',
+      file: /^https:\/\//i.test(r[12]) ? r[12] : '',
+      fileName: clean_(r[13], 180)
     };
   }).reverse().slice(0, 30);
   return { items: items };
@@ -528,8 +534,16 @@ function setupPublicationSheet() {
   const id = PropertiesService.getScriptProperties().getProperty(APP.SPREADSHEET_KEY);
   if (!id) throw new Error('Spreadsheet belum terhubung. Pastikan SIP-BPD sudah terpasang.');
   const ss = SpreadsheetApp.openById(id);
-  ensureSheet_(ss, 'Publikasi', CORE.Publikasi);
-  return 'Sheet Publikasi siap digunakan. Data lama tidak diubah.';
+  let sh = ss.getSheetByName('Publikasi');
+  if (!sh) sh = ss.insertSheet('Publikasi');
+  if (sh.getLastRow() === 0) sh.getRange(1, 1, 1, CORE.Publikasi.length).setValues([CORE.Publikasi]);
+  else {
+    const existing = sh.getRange(1, 1, 1, sh.getLastColumn()).getDisplayValues()[0];
+    if (existing.slice(0, 11).join('\\u001f') !== CORE.Publikasi.slice(0, 11).join('\\u001f')) throw new Error('Header Publikasi lama tidak sesuai; data tidak diubah.');
+    CORE.Publikasi.slice(11).forEach(function(header) { if (existing.indexOf(header) === -1) sh.getRange(1, sh.getLastColumn() + 1).setValue(header); });
+  }
+  sh.setFrozenRows(1);
+  return 'Sheet Publikasi siap. Kolom media ditambahkan tanpa menghapus data lama.';
 }
 
 function apiDashboard(token) {
@@ -651,6 +665,31 @@ function apiUploadDocument(token, fileData) {
   } finally {
     lock.releaseLock();
   }
+}
+
+function apiUploadPublicationMedia(token, fileData) {
+  const user = session_(token);
+  if (!canWrite_(user, 'Publikasi')) throw new Error('Hanya Admin/Ketua BPD yang dapat mengunggah media publikasi.');
+  fileData = fileData || {};
+  const name = clean_(fileData.name, 180), mime = String(fileData.mimeType || '').toLowerCase(), kind = String(fileData.kind || '').toLowerCase();
+  const types = {
+    image: ['image/jpeg','image/png','image/webp','image/gif'],
+    video: ['video/mp4','video/webm','video/quicktime'],
+    file: ['application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.ms-excel','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','application/vnd.openxmlformats-officedocument.presentationml.presentation','text/plain']
+  };
+  if (!name || !types[kind] || !types[kind].includes(mime)) throw new Error('Jenis atau format media tidak sesuai pilihan.');
+  const encoded = String(fileData.base64 || '');
+  if (!encoded || encoded.length > 28000000) throw new Error('File kosong atau melebihi batas 20 MB.');
+  const bytes = Utilities.base64Decode(encoded);
+  if (!bytes.length || bytes.length > 20 * 1024 * 1024) throw new Error('Ukuran maksimum media publikasi 20 MB.');
+  const safeName = name.replace(/[\\/:*?"<>|]/g, '_');
+  const stamp = Utilities.formatDate(new Date(), APP.TZ, 'yyyyMMdd_HHmmss');
+  const folder = DriveApp.getFolderById('1Bq7tW8aHRBS5kJtXfpXNKg7U3q8U4O4G');
+  const driveFile = folder.createFile(Utilities.newBlob(bytes, mime, stamp + '_' + safeName));
+  driveFile.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  driveFile.setDescription('Media publikasi SIP-BPD | ' + kind + ' | Diunggah oleh ' + user.nama);
+  audit_(user, 'UPLOAD', 'Publikasi', driveFile.getId(), 'Unggah ' + kind + ': ' + driveFile.getName());
+  return {url: driveFile.getUrl(), name: driveFile.getName(), mimeType: mime, kind: kind};
 }
 
 function apiNextLetterNumber(token, year, prefix) {
