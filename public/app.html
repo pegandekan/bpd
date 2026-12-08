@@ -138,6 +138,9 @@ main{min-width:0}
 .tablewrap tbody tr:nth-child(even){background:rgba(120,145,170,.045)}
 .tablewrap tbody tr:hover{background:rgba(36,112,180,.06)}
 @media(max-width:650px){.print-orientation-label{width:100%;justify-content:space-between}.print-orientation-label select{flex:1;max-width:none}.tablewrap table{font-size:12px}.tablewrap th,.tablewrap td{padding:8px}}
+
+/* Navigasi dikelompokkan berdasarkan fungsi */
+.nav-group{margin:0 0 16px;padding:0 0 10px;border-bottom:1px solid #edf1f5}.nav-group:last-child{border-bottom:0}.nav-group h3{margin:10px 10px 7px;padding-bottom:7px;font-size:10px;letter-spacing:.9px}.nav-subgroup{margin:3px 0 10px}.nav-subtitle{padding:5px 11px 3px;color:#8796a7;font-size:10px;font-weight:750;letter-spacing:.35px}.nav-subgroup button{padding-left:17px!important;font-size:12px}.admin-nav-group:not(:has(button:not(.hidden))){display:none}
 </style></head>
 <body>
 <div id="loginView" class="login-wrap"><form id="loginForm" class="login-card">
@@ -149,7 +152,7 @@ main{min-width:0}
 <button type="button" id="installAppBtn" class="install-app-fab"><img src="https://i.ibb.co/LXGCnxt6/logobpd.jpg?v=20261208-2" alt=""><span>Pasang Aplikasi</span></button>
 <div id="appView" class="appView hidden">
 <header><button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Buka navigasi" aria-expanded="false" style="display:none">☰</button><div class="brand"><img src="https://i.ibb.co/LXGCnxt6/logobpd.jpg?v=20261208-2" alt=""><div><b>SIP-BPD DESA PEGANDEKAN</b><small>Kecamatan Kemangkon · Kabupaten Purbalingga</small></div></div><div class="userbar"><span id="who"></span><button class="ghost" id="logoutBtn">Keluar</button></div></header>
-<div class="sidebar-backdrop" id="sidebarBackdrop"></div><div class="layout"><aside id="sidebar"><button data-home class="active"><span class="nav-icon"></span><span>Ringkasan</span></button><button id="letterNav" class="ghost"><span class="nav-icon"></span><span>Generator Surat</span></button><button id="documentNav" class="ghost"><span class="nav-icon"></span><span>Arsip Dokumen</span></button><button id="adminSettingsNav" class="ghost hidden"><span class="nav-icon"></span><span>Pengaturan Website</span></button><button id="adminUsersNav" class="ghost hidden"><span class="nav-icon"></span><span>Manajemen Pengguna</span></button><h3>Buku Administrasi</h3><div id="bookNav"></div><h3>Modul BPD</h3><div id="moduleNav"></div><h3>Akun</h3><button id="passwordNav" class="ghost"><span class="nav-icon"></span><span>Ganti Password</span></button></aside><main id="content"><h2>Dashboard SIP-BPD</h2></main></div>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div><div class="layout"><aside id="sidebar"><section class="nav-group"><h3>Utama</h3><button data-home class="active"><span class="nav-icon"></span><span>Ringkasan</span></button><button id="letterNav" class="ghost"><span class="nav-icon"></span><span>Generator Surat</span></button><button id="documentNav" class="ghost"><span class="nav-icon"></span><span>Arsip Dokumen</span></button></section><section class="nav-group"><h3>Buku Administrasi</h3><div id="bookNav"></div></section><section class="nav-group"><h3>Kelembagaan & Kegiatan BPD</h3><div id="moduleNav"></div></section><section class="nav-group admin-nav-group"><h3>Manajemen Sistem</h3><button id="adminSettingsNav" class="ghost hidden"><span class="nav-icon"></span><span>Pengaturan Website</span></button><button id="adminUsersNav" class="ghost hidden"><span class="nav-icon"></span><span>Manajemen Pengguna</span></button></section><section class="nav-group"><h3>Akun Saya</h3><button id="passwordNav" class="ghost"><span class="nav-icon"></span><span>Ganti Password</span></button></section></aside><main id="content"><h2>Dashboard SIP-BPD</h2></main></div>
 </div>
 <script>
 const $=id=>document.getElementById(id);let TOKEN="",USER=null,BOOKS=[],MODULES=[],CURRENT="",APP_CONFIG={};
@@ -167,14 +170,22 @@ else if(/pengawasan|evaluasi|monitor/.test(s))p='<path d="M2 12s3.5-7 10-7 10 7 
 else if(/password|akun|profil/.test(s))p='<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>';
 return '<span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24">'+p+'</svg></span>'}
 function renderNav(){
-const isAdmin=USER&&USER.role==="Admin BPD";$("adminSettingsNav").classList.toggle("hidden",!isAdmin);$("adminUsersNav").classList.toggle("hidden",!isAdmin);
-$("adminSettingsNav").querySelector(".nav-icon").innerHTML=navIcon("Pengaturan").replace('<span class="nav-icon" aria-hidden="true">', "").replace("</span>","");$("adminUsersNav").querySelector(".nav-icon").innerHTML=navIcon("Pengguna").replace('<span class="nav-icon" aria-hidden="true">', "").replace("</span>","");
-$("sidebar").querySelector("#letterNav .nav-icon").innerHTML=navIcon("Surat").replace('<span class="nav-icon" aria-hidden="true">', "").replace("</span>","");
-$("sidebar").querySelector("[data-home] .nav-icon").innerHTML=navIcon("Ringkasan").replace('<span class="nav-icon" aria-hidden="true">', "").replace("</span>","");
-$("passwordNav").querySelector(".nav-icon").innerHTML=navIcon("Akun").replace('<span class="nav-icon" aria-hidden="true">', "").replace("</span>","");
-$("bookNav").innerHTML=BOOKS.map(b=>'<button data-module="'+esc(b.id)+'">'+navIcon(b.title)+'<span>'+esc(b.title)+'</span></button>').join("");
-$("moduleNav").innerHTML=MODULES.map(m=>'<button data-module="'+esc(m.id)+'">'+navIcon(m.title)+'<span>'+esc(m.title)+'</span></button>').join("");
-$("sidebar").querySelectorAll("[data-module]").forEach(b=>b.addEventListener("click",()=>openModule(b.dataset.module)))}
+const isAdmin=USER&&USER.role==="Admin BPD";
+$("adminSettingsNav").classList.toggle("hidden",!isAdmin);$("adminUsersNav").classList.toggle("hidden",!isAdmin);
+const iconHtml=name=>navIcon(name).replace('<span class="nav-icon" aria-hidden="true">',"").replace("</span>","");
+$("adminSettingsNav").querySelector(".nav-icon").innerHTML=iconHtml("Pengaturan");
+$("adminUsersNav").querySelector(".nav-icon").innerHTML=iconHtml("Pengguna");
+$("letterNav").querySelector(".nav-icon").innerHTML=iconHtml("Surat");
+$("documentNav").querySelector(".nav-icon").innerHTML=iconHtml("Arsip");
+$("passwordNav").querySelector(".nav-icon").innerHTML=iconHtml("Akun");
+$("sidebar").querySelector("[data-home] .nav-icon").innerHTML=iconHtml("Ringkasan");
+$("bookNav").innerHTML=BOOKS.map(b=>'<button data-module="'+esc(b.id)+'"><span class="nav-icon">'+iconHtml(b.title)+'</span><span>'+esc(b.title)+'</span></button>').join("");
+const groups=[{title:"Keanggotaan BPD",test:/anggota|pimpinan|komisi|fraksi|keanggotaan|profil bpd/i},{title:"Kegiatan & Musyawarah",test:/rapat|musyawarah|aspirasi|reses|kegiatan|agenda|pengawasan/i},{title:"Data & Referensi",test:/data|wilayah|referensi|inventaris|keputusan|peraturan|produk hukum/i}];
+const buckets=groups.map(g=>({title:g.title,items:MODULES.filter(m=>g.test.test(m.title||""))})).filter(g=>g.items.length);
+const used=new Set(buckets.flatMap(g=>g.items.map(m=>m.id)));const other=MODULES.filter(m=>!used.has(m.id));if(other.length)buckets.push({title:"Modul Lainnya",items:other});
+$("moduleNav").innerHTML=buckets.map(g=>'<div class="nav-subgroup"><div class="nav-subtitle">'+esc(g.title)+'</div>'+g.items.map(m=>'<button data-module="'+esc(m.id)+'"><span class="nav-icon">'+iconHtml(m.title)+'</span><span>'+esc(m.title)+'</span></button>').join("")+'</div>').join("");
+$("sidebar").querySelectorAll("[data-module]").forEach(b=>b.addEventListener("click",()=>openModule(b.dataset.module)));
+}
 function setActive(mod){$("sidebar").querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.module===mod||(!mod&&b.hasAttribute("data-home"))))}
 $("sidebar").querySelector("[data-home]").addEventListener("click",home);$("letterNav").addEventListener("click",showLetterGenerator);$("documentNav").addEventListener("click",showDocumentArchive);$("passwordNav").addEventListener("click",()=>{setActive("");showPasswordForm(false)});$("adminSettingsNav").addEventListener("click",showAdminSettings);$("adminUsersNav").addEventListener("click",showAdminUsers);
 async function home(){setActive("");try{const d=await api("dashboard",{token:TOKEN});$("content").innerHTML='<h2>Dashboard SIP-BPD</h2><p class="muted">Ringkasan administrasi internal BPD Desa Pegandekan</p><div class="stats">'+[['Anggota BPD',d.anggota],['Surat Masuk',d.suratMasuk],['Surat Keluar',d.suratKeluar],['Aspirasi',d.aspirasi],['Rapat',d.rapat],['Pengawasan',d.pengawasan]].map(x=>'<div class="stat">'+esc(x[0])+'<strong>'+esc(x[1]??"—")+'</strong></div>').join("")+'</div><div class="panel">Pilih buku administrasi atau modul BPD pada menu untuk mulai mengelola data.</div>'}catch(e){$("content").innerHTML='<div class="notice">'+esc(e.message)+'</div>'}}
