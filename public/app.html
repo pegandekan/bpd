@@ -267,6 +267,7 @@ installAppBtn.addEventListener("click",async()=>{
  alert("Untuk memasang SIP-BPD:\\n• Android/Chrome: buka menu ⋮ lalu pilih 'Instal aplikasi' atau 'Tambahkan ke layar utama'.\\n• iPhone/iPad: buka melalui Safari, tekan Bagikan, lalu pilih 'Add to Home Screen'.\\n• Komputer: gunakan ikon instal di sisi kanan kolom alamat browser jika tersedia.");
 });
 window.addEventListener("appinstalled",sipUpdateInstall);sipUpdateInstall();
+api("getPublicConfig",{}).then(c=>{APP_CONFIG=c||{};applyLetterheadConfig()}).catch(e=>console.warn("Konfigurasi publik:",e));
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(e=>console.warn("PWA service worker:",e)));
 
 $("logoutBtn").addEventListener("click",async()=>{try{await api("logout",{token:TOKEN})}catch(e){}TOKEN="";USER=null;location.reload()});
