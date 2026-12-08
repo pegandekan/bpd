@@ -36,9 +36,8 @@ Paket aplikasi SIP-BPD berbasis Google Sheets + Google Apps Script, dengan Cloud
 3. Periksa DNS record untuk hostname `bpd`. Selesaikan hanya konflik pada `bpd.pegandekan.my.id`; jangan mengubah record domain akar `pegandekan.my.id` yang digunakan portal utama atau record email (MX/TXT).
 4. Deploy Worker dari root repositori dengan `npx wrangler deploy`. File `wrangler.jsonc` mengatur Custom Domain `bpd.pegandekan.my.id`.
 5. Pada Cloudflare, buka Worker **sip-bpd-pegandekan** > **Settings > Variables and Secrets**.
-6. Tambahkan variable teks `SIP_BPD_GAS_URL` dengan URL Web App Apps Script yang berakhiran `/exec`.
-7. Simpan dan lakukan redeploy bila diminta.
-8. Uji `https://bpd.pegandekan.my.id`.
+6. Worker sudah memiliki URL Web App yang dikirim pemilik sebagai alamat bawaan. Variable `SIP_BPD_GAS_URL` hanya diperlukan jika URL Apps Script ingin diganti.
+7. Pastikan deployment Worker terbaru selesai, lalu uji `https://bpd.pegandekan.my.id`.
 
 Cloudflare saat ini hanya menjadi pintu masuk/pengarah. Aplikasi berjalan di Google Apps Script karena frontend menggunakan `google.script.run`. Ini bukan reverse proxy penuh dan URL akhir browser akan menuju domain Google Apps Script. Domain akar `pegandekan.my.id` tetap untuk portal utama desa.
 
