@@ -573,7 +573,7 @@ function apiNextLetterNumber(token, year, prefix) {
     let maxNo = 0;
     if (sh.getLastRow() > 1) {
       sh.getRange(2, numberCol, sh.getLastRow() - 1, 1).getDisplayValues().flat().forEach(function(value) {
-        const match = String(value).match(/^(\\d+)\\s*\\/\\s*[^/]+\\s*\\/\\s*(\\d{4})$/);
+        const match = String(value).match(/^(\d+)\s*\/\s*[^/]+\s*\/\s*(\d{4})$/);
         if (match && Number(match[2]) === year) maxNo = Math.max(maxNo, Number(match[1]));
       });
     }
