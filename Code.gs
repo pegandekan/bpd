@@ -88,6 +88,9 @@ function doPost(e) {
       case 'getPublications':
         data = apiPublicationsPublic();
         break;
+      case 'getPublicConfig':
+        data = apiPublicConfig();
+        break;
       case 'saveSettings':
         data = apiSaveSettings(p.token, p.settings || {});
         break;
@@ -562,6 +565,14 @@ function apiSubmitPublicAspirasi(payload) {
     lock.releaseLock();
   }
   return { received: true, message: 'Aspirasi berhasil dikirim dan tercatat pada Buku Data Aspirasi Masyarakat.' };
+}
+
+function apiPublicConfig() {
+  const all = getConfig_();
+  const keys = ['nama_aplikasi','nama_bpd','desa','kecamatan','kabupaten','provinsi','alamat','telepon','email','website','logo_url','deskripsi_wilayah'];
+  const result = {};
+  keys.forEach(function(key){ if(all[key] != null) result[key] = all[key]; });
+  return result;
 }
 
 function apiPublicationsPublic() {
