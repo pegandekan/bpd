@@ -338,4 +338,4 @@ api("getPublicConfig",{}).then(c=>{APP_CONFIG=c||{};applyLetterheadConfig()}).ca
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(e=>console.warn("PWA service worker:",e)));
 
 $("logoutBtn").addEventListener("click",async()=>{try{await api("logout",{token:TOKEN})}catch(e){}TOKEN="";USER=null;location.reload()});
-undefined</body></html>
+</script></body></html>
