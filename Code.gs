@@ -98,6 +98,9 @@ function doPost(e) {
       case 'save':
         data = apiSave(p.token, p.module, p.data || {});
         break;
+      case 'nextLetterNumber':
+        data = apiNextLetterNumber(p.token, p.year, p.prefix);
+        break;
       case 'delete':
         data = apiDelete(p.token, p.module, p.id);
         break;
@@ -545,6 +548,44 @@ function apiList(token, moduleName, searchText) {
     canWrite: canWrite_(user, info.name),
     canDelete: canDelete_(user)
   };
+}
+
+/**
+ * Mengalokasikan nomor surat otomatis secara berurutan per tahun.
+ * Lock + ScriptProperties mencegah dua pengguna memperoleh nomor yang sama.
+ * Nomor yang sudah dialokasikan tidak dipakai ulang (meskipun surat dibatalkan).
+ */
+function apiNextLetterNumber(token, year, prefix) {
+  const user = session_(token);
+  if (!canWrite_(user, 'Buku1')) throw new Error('Anda tidak memiliki izin membuat nomor surat.');
+  year = Number(year);
+  if (!Number.isInteger(year) || year < 2020 || year > 2100) throw new Error('Tahun surat tidak valid.');
+  prefix = clean_(prefix || 'BPD-PGDK', 40).replace(/[^A-Za-z0-9.-]/g, '');
+  if (!prefix) prefix = 'BPD-PGDK';
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sh = sheet_('Buku1');
+    const headers = sh.getRange(1, 1, 1, sh.getLastColumn()).getDisplayValues()[0];
+    const numberCol = headers.indexOf('Nomor Surat') + 1;
+    if (!numberCol) throw new Error('Kolom Nomor Surat pada Buku Agenda Surat Keluar tidak ditemukan.');
+    let maxNo = 0;
+    if (sh.getLastRow() > 1) {
+      sh.getRange(2, numberCol, sh.getLastRow() - 1, 1).getDisplayValues().flat().forEach(function(value) {
+        const match = String(value).match(/^(\\d+)\\s*\\/\\s*[^/]+\\s*\\/\\s*(\\d{4})$/);
+        if (match && Number(match[2]) === year) maxNo = Math.max(maxNo, Number(match[1]));
+      });
+    }
+    const key = 'SIP_BPD_LETTER_SEQUENCE_' + year + '_' + prefix;
+    const props = PropertiesService.getScriptProperties();
+    const stored = Number(props.getProperty(key) || 0);
+    const next = Math.max(maxNo, stored) + 1;
+    props.setProperty(key, String(next));
+    return { number: String(next).padStart(3, '0') + '/' + prefix + '/' + year, sequence: next, year: year };
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function apiSave(token, moduleName, payload) {
