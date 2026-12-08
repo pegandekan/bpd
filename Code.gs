@@ -72,7 +72,7 @@ function doGet() {
 function doPost(e) {
   try {
     const raw = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
-    if (raw.length > 1000000) throw new Error('Permintaan terlalu besar.');
+    if (raw.length > 12000000) throw new Error('Permintaan terlalu besar. Ukuran unggahan maksimum 6 MB.');
     const request = JSON.parse(raw);
     if (!request || typeof request !== 'object' || Array.isArray(request)) {
       throw new Error('Format permintaan tidak valid.');
@@ -100,6 +100,9 @@ function doPost(e) {
         break;
       case 'nextLetterNumber':
         data = apiNextLetterNumber(p.token, p.year, p.prefix);
+        break;
+      case 'uploadDocument':
+        data = apiUploadDocument(p.token, p.file || {});
         break;
       case 'delete':
         data = apiDelete(p.token, p.module, p.id);
@@ -555,6 +558,50 @@ function apiList(token, moduleName, searchText) {
  * Lock + ScriptProperties mencegah dua pengguna memperoleh nomor yang sama.
  * Nomor yang sudah dialokasikan tidak dipakai ulang (meskipun surat dibatalkan).
  */
+/**
+ * Unggah scan dokumen ke folder arsip Drive BPD dan catat metadata pada sheet Dokumen.
+ * Akses file mengikuti izin folder Drive; aplikasi tidak membuat file menjadi publik.
+ */
+function apiUploadDocument(token, fileData) {
+  const user = session_(token);
+  if (!canWrite_(user, 'Dokumen')) throw new Error('Anda tidak memiliki izin mengunggah dokumen.');
+  fileData = fileData || {};
+  const name = clean_(fileData.name, 180);
+  const mime = String(fileData.mimeType || '').toLowerCase();
+  const allowed = ['application/pdf', 'image/jpeg', 'image/png'];
+  if (!name || !allowed.includes(mime)) throw new Error('Format file harus PDF, JPG, atau PNG.');
+  const encoded = String(fileData.base64 || '');
+  if (!encoded || encoded.length > 8400000) throw new Error('File kosong atau melebihi batas 6 MB.');
+  const bytes = Utilities.base64Decode(encoded);
+  if (!bytes.length || bytes.length > 6 * 1024 * 1024) throw new Error('Ukuran file maksimum 6 MB.');
+  const folderId = '1Bq7tW8aHRBS5kJtXfpXNKg7U3q8U4O4G';
+  const category = clean_(fileData.category || 'Dokumen BPD', 100);
+  const letterNo = clean_(fileData.letterNumber || '', 100);
+  const title = clean_(fileData.title || name, 180);
+  const note = clean_(fileData.note || '', 1000);
+  const safeName = name.replace(/[\\/:*?"<>|]/g, '_');
+  const stamp = Utilities.formatDate(new Date(), APP.TZ, 'yyyyMMdd_HHmmss');
+  const blob = Utilities.newBlob(bytes, mime, stamp + '_' + safeName);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const folder = DriveApp.getFolderById(folderId);
+    const driveFile = folder.createFile(blob);
+    driveFile.setDescription('Arsip SIP-BPD | ' + category + ' | ' + title + ' | Diunggah oleh ' + user.nama);
+    const url = driveFile.getUrl();
+    const id = Utilities.getUuid();
+    sheet_('Dokumen').appendRow([
+      id, new Date(), category, letterNo, title, url,
+      'File: ' + driveFile.getName() + (note ? ' | ' + note : ''),
+      user.nama, new Date()
+    ]);
+    audit_(user, 'UPLOAD', 'Dokumen', id, 'Unggah dokumen ke Google Drive: ' + driveFile.getName());
+    return { id: id, name: driveFile.getName(), url: url, category: category, title: title };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function apiNextLetterNumber(token, year, prefix) {
   const user = session_(token);
   if (!canWrite_(user, 'Buku1')) throw new Error('Anda tidak memiliki izin membuat nomor surat.');
