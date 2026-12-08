@@ -88,6 +88,9 @@ function doPost(e) {
       case 'getPublications':
         data = apiPublicationsPublic();
         break;
+      case 'submitPublicAspirasi':
+        data = apiSubmitPublicAspirasi(p || {});
+        break;
       case 'login':
         data = login(p.username, p.password);
         break;
@@ -506,6 +509,49 @@ function apiBootstrap(token) {
 /**
  * Data publik untuk halaman depan. Hanya artikel berstatus Terbit yang dapat dibaca umum.
  */
+
+/**
+ * Form aspirasi publik. Data masuk ke sheet Aspirasi dan tidak menampilkan
+ * identitas/kontak pengirim pada halaman publik.
+ */
+function apiSubmitPublicAspirasi(payload) {
+  payload = payload || {};
+  if (String(payload.website || '').trim()) throw new Error('Permintaan tidak dapat diproses.');
+  const name = clean_(payload.nama, 120);
+  const contact = clean_(payload.kontak, 80);
+  const category = clean_(payload.kategori, 80);
+  const message = clean_(payload.isi, 5000);
+  if (!name || !category || !message) throw new Error('Nama, kategori, dan isi aspirasi wajib diisi.');
+  if (message.length < 10) throw new Error('Isi aspirasi minimal 10 karakter.');
+  const cache = CacheService.getScriptCache();
+  const fingerprint = [name.toLowerCase(), contact.toLowerCase()].join('|');
+  const digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, fingerprint);
+  const key = 'asp_pub_' + Utilities.base64EncodeWebSafe(digest).slice(0, 32);
+  if (cache.get(key)) throw new Error('Anda baru saja mengirim aspirasi. Silakan tunggu sebentar sebelum mengirim lagi.');
+  const sh = sheet_('Aspirasi');
+  const id = Utilities.getUuid();
+  const now = new Date();
+  const date = Utilities.formatDate(now, APP.TZ, 'yyyy-MM-dd');
+  const headers = CORE.Aspirasi;
+  const row = headers.map(function(h) {
+    const values = {
+      ID: id, Tanggal: date, Nama: name, Kontak: contact,
+      Kategori: category, IsiAspirasi: message, Status: 'Diterima',
+      TindakLanjut: '', DibuatOleh: 'Masyarakat', DibuatPada: now
+    };
+    return values[h] == null ? '' : values[h];
+  });
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    sh.appendRow(row);
+    cache.put(key, '1', 45);
+  } finally {
+    lock.releaseLock();
+  }
+  return { received: true, message: 'Aspirasi berhasil dikirim dan tercatat pada Buku Data Aspirasi Masyarakat.' };
+}
+
 function apiPublicationsPublic() {
   const sh = sheet_('Publikasi');
   const last = sh.getLastRow();
