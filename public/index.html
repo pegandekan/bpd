@@ -4,24 +4,130 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123e70">
+  <meta name="description" content="Sistem Informasi Badan Permusyawaratan Desa Pegandekan, Kecamatan Kemangkon, Kabupaten Purbalingga.">
   <link rel="icon" type="image/jpeg" href="https://i.ibb.co/LXGCnxt6/logobpd.jpg">
   <link rel="apple-touch-icon" href="https://i.ibb.co/LXGCnxt6/logobpd.jpg">
-  <title>SIP-BPD Desa Pegandekan</title>
+  <title>SIP-BPD | Desa Pegandekan</title>
   <style>
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#0c315b,#1b609b);font-family:Arial,sans-serif;color:#173e67}.card{width:min(460px,100%);padding:34px;background:#fff;border-radius:18px;text-align:center;box-shadow:0 20px 60px #001c3c55}.logo{width:88px;height:88px;object-fit:contain;border-radius:12px}.eyebrow{font-size:11px;letter-spacing:2px;color:#66809c;font-weight:700;margin:18px 0 5px}h1{margin:0;color:#143f6c;font-size:32px}.sub{color:#718198;line-height:1.6}.notice{margin-top:22px;padding:14px;border-radius:10px;background:#fff7e6;color:#805600;font-size:13px;line-height:1.6;text-align:left}.small{font-size:12px;color:#718198;margin-top:22px}
+    :root{--navy:#10365f;--blue:#15558c;--blue2:#216da8;--pale:#edf4fa;--ink:#1b2b3d;--muted:#64758a;--line:#dce5ee;--white:#fff;--gold:#d7a94b;--shadow:0 14px 40px rgba(16,54,95,.10)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.65}a{color:inherit;text-decoration:none}.container{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topline{background:#0c2d50;color:#dce9f6;font-size:12px}.topline .container{display:flex;justify-content:space-between;gap:16px;padding:8px 0}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;min-width:230px}.brand img{width:48px;height:48px;object-fit:contain;border-radius:50%}.brand strong{display:block;color:var(--navy);font-size:17px;line-height:1.2}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.navlinks{display:flex;align-items:center;gap:25px;font-size:13px;font-weight:650;color:#41556b}.navlinks a:hover{color:var(--blue2)}.navlinks .nav-cta{padding:10px 16px;background:var(--blue);color:#fff;border-radius:8px}.menu-btn{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 11px;color:var(--navy);font-size:20px}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(112deg,#0d3156 0%,#15558c 62%,#2675ae 100%);color:#fff}.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;width:440px;height:440px;right:-110px;top:-210px}.hero:after{width:580px;height:580px;right:-170px;top:-270px}.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:60px;padding:78px 0 86px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#b8d5ee}.hero h1{font-size:clamp(34px,5vw,57px);line-height:1.12;letter-spacing:-1.5px;margin:15px 0 18px;max-width:700px}.hero p{max-width:650px;color:#d9e8f5;font-size:16px;margin:0 0 27px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:8px;font-weight:750;font-size:13px;border:1px solid transparent;transition:.2s}.btn-light{background:#fff;color:var(--navy)}.btn-outline{border-color:rgba(255,255,255,.55);color:#fff}.btn:hover{transform:translateY(-2px)}.hero-mark{display:grid;place-items:center;min-height:250px}.hero-mark img{width:min(235px,75%);aspect-ratio:1;object-fit:contain;background:#fff;border-radius:50%;padding:20px;box-shadow:0 20px 60px #001c3c55}
+    .quickbar{position:relative;z-index:2;margin-top:-28px}.quickgrid{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);overflow:hidden}.quickitem{padding:22px 25px;display:flex;gap:14px;align-items:center}.quickitem+ .quickitem{border-left:1px solid var(--line)}.quickicon{width:42px;height:42px;flex:0 0 42px;border-radius:11px;background:var(--pale);display:grid;place-items:center;color:var(--blue);font-size:19px}.quickitem b{display:block;color:var(--navy);font-size:14px}.quickitem span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+    section{padding:76px 0}.section-head{max-width:680px;margin-bottom:30px}.kicker{color:var(--blue2);font-size:11px;letter-spacing:1.8px;font-weight:800;text-transform:uppercase}.section-head h2{color:var(--navy);font-size:clamp(26px,3vw,36px);line-height:1.2;margin:8px 0 12px}.section-head p{color:var(--muted);margin:0}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.about-panel{background:var(--pale);padding:32px;border-radius:14px;border:1px solid #e1ebf4}.about-panel h3{margin:0 0 10px;color:var(--navy);font-size:20px}.about-panel p{margin:0;color:#53677d;font-size:14px}.about-note{margin-top:16px;padding-top:15px;border-top:1px solid #d4e1ed;color:#61758a;font-size:12px}
+    .function-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.function-card{border:1px solid var(--line);border-radius:12px;padding:24px;background:#fff;transition:.2s}.function-card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}.function-card .num{width:35px;height:35px;border-radius:9px;background:var(--pale);display:grid;place-items:center;color:var(--blue);font-weight:800;font-size:13px}.function-card h3{font-size:16px;color:var(--navy);margin:17px 0 7px}.function-card p{font-size:13px;color:var(--muted);margin:0}
+    .activities{background:#f5f8fb}.empty-state{border:1px dashed #b8c9d9;border-radius:13px;padding:30px;text-align:center;background:#fff}.empty-state strong{display:block;color:var(--navy);font-size:15px}.empty-state p{margin:5px auto 0;max-width:600px;color:var(--muted);font-size:13px}
+    .public-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.public-card{padding:23px;border:1px solid var(--line);border-radius:12px}.public-card .symbol{font-size:23px;color:var(--blue)}.public-card h3{color:var(--navy);font-size:15px;margin:12px 0 6px}.public-card p{font-size:13px;color:var(--muted);margin:0}
+    .cta{background:var(--navy);color:#fff;padding:42px;border-radius:15px;display:flex;align-items:center;justify-content:space-between;gap:30px}.cta h2{margin:0 0 7px;font-size:24px}.cta p{margin:0;color:#c9d9e8;font-size:13px}.cta .btn{white-space:nowrap}
+    footer{background:#092541;color:#c8d8e7;padding:35px 0 22px}.footer-grid{display:flex;justify-content:space-between;gap:30px}.footer-brand{display:flex;align-items:center;gap:12px}.footer-brand img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:50%;padding:4px}.footer-brand b{display:block;color:#fff}.footer-brand small{font-size:11px;color:#a9bfd3}.footer-copy{font-size:11px;color:#9eb4c9;text-align:right;align-self:end}
+    @media(max-width:850px){.navlinks{gap:14px}.hero-grid{gap:25px}.about-grid{gap:25px}}@media(max-width:700px){.container{width:min(100% - 30px,560px)}.topline .container{justify-content:center;text-align:center}.topline .container span:last-child{display:none}.nav{min-height:68px}.brand{min-width:0}.brand img{width:42px;height:42px}.brand strong{font-size:15px}.brand small{font-size:10px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;padding:14px 20px 20px;border-bottom:1px solid var(--line);box-shadow:0 12px 20px #102f4d15;flex-direction:column;align-items:stretch;gap:0}.navlinks.open{display:flex}.navlinks a{padding:11px 4px}.navlinks .nav-cta{text-align:center;margin-top:7px}.hero-grid{grid-template-columns:1fr;padding:54px 0 65px;gap:24px}.hero h1{font-size:38px}.hero-mark{min-height:0;display:none}.quickgrid{grid-template-columns:1fr}.quickitem{padding:15px 19px}.quickitem+.quickitem{border-left:0;border-top:1px solid var(--line)}section{padding:58px 0}.about-grid{grid-template-columns:1fr}.function-grid,.public-grid{grid-template-columns:1fr}.cta{padding:27px;display:block}.cta .btn{margin-top:18px}.footer-grid{display:block}.footer-copy{text-align:left;margin-top:22px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
 </head>
 <body>
-  <main class="card">
-    <img class="logo" src="https://i.ibb.co/LXGCnxt6/logobpd.jpg" alt="Logo BPD Desa Pegandekan">
-    <p class="eyebrow">SISTEM INFORMASI</p>
-    <h1>SIP-BPD</h1>
-    <p class="sub">Badan Permusyawaratan Desa Pegandekan</p>
-    <div class="notice">
-      <strong>Website SIP-BPD sedang dalam penyempurnaan.</strong><br>
-      Portal informasi BPD Desa Pegandekan sedang disiapkan. Silakan kunjungi kembali setelah pembaruan selesai.
+  <div class="topline"><div class="container"><span>PEMERINTAH DESA PEGANDEKAN · KABUPATEN PURBALINGGA</span><span>Sistem Informasi Badan Permusyawaratan Desa</span></div></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#beranda" aria-label="SIP-BPD Beranda">
+        <img src="https://i.ibb.co/LXGCnxt6/logobpd.jpg" alt="Logo BPD Desa Pegandekan">
+        <span><strong>SIP-BPD PEGANDEKAN</strong><small>Badan Permusyawaratan Desa</small></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <nav class="navlinks" id="navLinks" aria-label="Navigasi utama">
+        <a href="#beranda">Beranda</a><a href="#profil">Profil BPD</a><a href="#fungsi">Tugas & Fungsi</a><a href="#kegiatan">Kegiatan</a><a href="#informasi">Informasi Publik</a><a class="nav-cta" href="#akses">Akses SIP-BPD</a>
+      </nav>
     </div>
-    <p class="small">SIP-BPD Desa Pegandekan · Purbalingga</p>
+  </header>
+  <main>
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Transparansi · Aspirasi · Pengawasan</div>
+          <h1>Suara Masyarakat, Bagian dari Pembangunan Desa</h1>
+          <p>Selamat datang di Sistem Informasi Badan Permusyawaratan Desa Pegandekan. Media informasi kelembagaan untuk mendukung komunikasi, penyaluran aspirasi, dan pelaksanaan fungsi BPD.</p>
+          <div class="actions"><a class="btn btn-light" href="#profil">Mengenal BPD</a><a class="btn btn-outline" href="#informasi">Lihat Informasi</a></div>
+        </div>
+        <div class="hero-mark"><img src="https://i.ibb.co/LXGCnxt6/logobpd.jpg" alt="Lambang BPD Desa Pegandekan"></div>
+      </div>
+    </section>
+    <div class="container quickbar">
+      <div class="quickgrid">
+        <div class="quickitem"><div class="quickicon">⌂</div><div><b>Desa Pegandekan</b><span>Kecamatan Kemangkon</span></div></div>
+        <div class="quickitem"><div class="quickicon">▤</div><div><b>Kabupaten Purbalingga</b><span>Provinsi Jawa Tengah</span></div></div>
+        <div class="quickitem"><div class="quickicon">◎</div><div><b>Ruang Aspirasi</b><span>Partisipasi masyarakat desa</span></div></div>
+      </div>
+    </div>
+    <section id="profil">
+      <div class="container about-grid">
+        <div class="section-head">
+          <div class="kicker">Profil kelembagaan</div>
+          <h2>Mengenal Badan Permusyawaratan Desa</h2>
+          <p>BPD merupakan lembaga yang melaksanakan fungsi pemerintahan desa dengan keterwakilan masyarakat desa. BPD menjadi mitra pemerintah desa dalam penyelenggaraan pemerintahan desa sesuai ketentuan peraturan perundang-undangan.</p>
+        </div>
+        <div class="about-panel">
+          <h3>SIP-BPD Desa Pegandekan</h3>
+          <p>Portal ini disiapkan sebagai pusat informasi kegiatan dan administrasi BPD, sekaligus sarana untuk memperkuat keterbukaan informasi serta komunikasi antara BPD, pemerintah desa, dan masyarakat.</p>
+          <div class="about-note">Data profil, susunan keanggotaan, masa jabatan, dan dokumentasi resmi akan ditampilkan setelah diverifikasi dan dimasukkan oleh pengelola.</div>
+        </div>
+      </div>
+    </section>
+    <section id="fungsi" style="background:#f5f8fb">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Peran BPD</div><h2>Tugas dan Fungsi Utama</h2><p>Pelaksanaan fungsi BPD berpedoman pada peraturan perundang-undangan dan ketentuan yang berlaku.</p></div>
+        <div class="function-grid">
+          <article class="function-card"><div class="num">01</div><h3>Membahas dan Menyepakati</h3><p>Membahas rancangan peraturan desa bersama kepala desa sesuai mekanisme yang ditetapkan.</p></article>
+          <article class="function-card"><div class="num">02</div><h3>Menampung Aspirasi</h3><p>Menggali, menampung, mengelola, dan menyalurkan aspirasi masyarakat desa.</p></article>
+          <article class="function-card"><div class="num">03</div><h3>Melaksanakan Pengawasan</h3><p>Melakukan pengawasan terhadap kinerja kepala desa sesuai kewenangan BPD.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="activities" id="kegiatan">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Publikasi</div><h2>Berita dan Kegiatan BPD</h2><p>Dokumentasi rapat, musyawarah, pengawasan, dan kegiatan kelembagaan BPD Desa Pegandekan.</p></div>
+        <div class="empty-state"><strong>Publikasi kegiatan belum tersedia</strong><p>Informasi kegiatan akan ditampilkan di bagian ini setelah dokumentasi dan keterangan kegiatan dimasukkan serta diverifikasi oleh pengelola SIP-BPD.</p></div>
+      </div>
+    </section>
+    <section id="informasi">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Keterbukaan informasi</div><h2>Informasi Publik</h2><p>Ruang penyediaan informasi dan dokumen kelembagaan BPD yang dapat diakses masyarakat sesuai ketentuan keterbukaan informasi.</p></div>
+        <div class="public-grid">
+          <article class="public-card"><div class="symbol">▣</div><h3>Peraturan dan Keputusan</h3><p>Dokumen peraturan desa, keputusan BPD, dan hasil kesepakatan yang telah ditetapkan untuk dipublikasikan.</p></article>
+          <article class="public-card"><div class="symbol">▤</div><h3>Agenda dan Risalah</h3><p>Informasi agenda rapat, musyawarah, dan ringkasan hasil kegiatan yang dapat diumumkan.</p></article>
+          <article class="public-card"><div class="symbol">▧</div><h3>Laporan dan Dokumentasi</h3><p>Publikasi laporan kegiatan serta dokumentasi pelaksanaan tugas dan fungsi BPD.</p></article>
+        </div>
+        <div class="empty-state" style="margin-top:18px"><strong>Dokumen publik belum dipublikasikan</strong><p>Dokumen akan ditambahkan setelah diperiksa, disetujui untuk dipublikasikan, dan diunggah oleh administrator.</p></div>
+      </div>
+    </section>
+    <section id="akses" style="padding-top:0">
+      <div class="container">
+        <div class="cta"><div><h2>Portal Administrasi SIP-BPD</h2><p>Area kerja internal untuk pengelolaan administrasi, data kegiatan, rapat, aspirasi, dan buku-buku BPD.</p></div><span class="btn btn-light" aria-disabled="true" title="Akses dashboard akan diaktifkan setelah integrasi API selesai">Akses anggota — tahap integrasi</span></div>
+      </div>
+    </section>
   </main>
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand"><img src="https://i.ibb.co/LXGCnxt6/logobpd.jpg" alt=""><div><b>SIP-BPD Desa Pegandekan</b><small>Kecamatan Kemangkon · Kabupaten Purbalingga</small></div></div>
+      <div class="footer-copy">© <span id="year"></span> Badan Permusyawaratan Desa Pegandekan<br>Portal informasi kelembagaan BPD</div>
+    </div>
+  </footer>
+  <script>
+    (function(){
+      var button=document.getElementById('menuBtn');
+      var nav=document.getElementById('navLinks');
+      button.addEventListener('click',function(){
+        var open=nav.classList.toggle('open');
+        button.setAttribute('aria-expanded',String(open));
+        button.textContent=open?'×':'☰';
+      });
+      nav.querySelectorAll('a').forEach(function(link){
+        link.addEventListener('click',function(){
+          nav.classList.remove('open');
+          button.setAttribute('aria-expanded','false');
+          button.textContent='☰';
+        });
+      });
+      document.getElementById('year').textContent=new Date().getFullYear();
+    })();
+  </script>
 </body>
 </html>
