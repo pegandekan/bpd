@@ -1,6 +1,6 @@
 # SIP-BPD Desa Pegandekan — Versi 1.3
 
-Paket aplikasi SIP-BPD berbasis Google Sheets + Google Apps Script, dengan Cloudflare Worker sebagai alamat masuk/pengarah opsional.
+Paket aplikasi SIP-BPD berbasis Google Sheets + Google Apps Script, dengan Cloudflare Worker menyajikan website publik dari folder `public`.
 
 **Portal utama desa:** https://pegandekan.my.id  
 **Aplikasi SIP-BPD:** https://bpd.pegandekan.my.id
@@ -35,11 +35,9 @@ Paket aplikasi SIP-BPD berbasis Google Sheets + Google Apps Script, dengan Cloud
 2. Pastikan nameserver di registrar sama persis dengan nameserver yang diberikan Cloudflare.
 3. Periksa DNS record untuk hostname `bpd`. Selesaikan hanya konflik pada `bpd.pegandekan.my.id`; jangan mengubah record domain akar `pegandekan.my.id` yang digunakan portal utama atau record email (MX/TXT).
 4. Deploy Worker dari root repositori dengan `npx wrangler deploy`. File `wrangler.jsonc` mengatur Custom Domain `bpd.pegandekan.my.id`.
-5. Pada Cloudflare, buka Worker **sip-bpd-pegandekan** > **Settings > Variables and Secrets**.
-6. Worker sudah memiliki URL Web App yang dikirim pemilik sebagai alamat bawaan. Variable `SIP_BPD_GAS_URL` hanya diperlukan jika URL Apps Script ingin diganti.
-7. Pastikan deployment Worker terbaru selesai, lalu uji `https://bpd.pegandekan.my.id`.
+5. Pastikan deployment Worker terbaru selesai, lalu uji `https://bpd.pegandekan.my.id`.
 
-Cloudflare saat ini hanya menjadi pintu masuk/pengarah. Aplikasi berjalan di Google Apps Script karena frontend menggunakan `google.script.run`. Ini bukan reverse proxy penuh dan URL akhir browser akan menuju domain Google Apps Script. Domain akar `pegandekan.my.id` tetap untuk portal utama desa.
+Worker menyajikan file website publik dari folder `public` dan tidak mengalihkan pengunjung ke Google Apps Script. Karena itu, variabel `SIP_BPD_GAS_URL` tidak diperlukan untuk menampilkan beranda. Integrasi dashboard/login ke backend Apps Script melalui API HTTP merupakan tahap terpisah dan belum aktif pada halaman publik saat ini. Domain akar `pegandekan.my.id` tetap untuk portal utama desa.
 
 ## Opsi sinkronisasi menggunakan clasp
 
