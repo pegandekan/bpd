@@ -149,7 +149,7 @@
           target.innerHTML=order.map(function(area,index){var info=areaInfo[area],heading=info?info.title:(area==="lainnya"?"Wilayah belum ditentukan":area),villages=info?info.villages:"";
             var cards=groups[area].map(function(m){
               var role=(m.role||"Anggota BPD").toLowerCase(),icon=/ketua/.test(role)?"♛":/wakil/.test(role)?"⚖":/sekretaris/.test(role)?"▤":/komisi|bidang/.test(role)?"◈":"♙";
-              var photo=m.photo?'<img class="public-member-photo" src="'+escapeHtml(m.photo)+'" alt="Foto '+escapeHtml(m.name)+'" loading="lazy">':'<div class="public-member-photo public-member-avatar">♙</div>';
+              var photoUrl=normalizeMemberPhotoUrl(m.photo);var photo=photoUrl?'<img class="public-member-photo" src="'+escapeHtml(photoUrl)+'" alt="Foto '+escapeHtml(m.name)+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><div class="public-member-photo public-member-avatar" style="display:none">♙</div>':'<div class="public-member-photo public-member-avatar">♙</div>';
               var phone=(m.phone||"").replace(/[^0-9]/g,"");if(phone.indexOf("0")===0)phone="62"+phone.slice(1);
               var contact=(phone?'<a href="https://wa.me/'+phone+'" target="_blank" rel="noopener">◉ WhatsApp</a>':"")+(m.email?'<a href="mailto:'+escapeHtml(m.email)+'">✉ '+escapeHtml(m.email)+'</a>':"");
               return '<article class="public-member-card"><div class="public-member-top">'+photo+'<div><div class="public-member-name">'+escapeHtml(m.name)+'</div><div class="public-member-role">'+icon+' '+escapeHtml(m.role||"Anggota BPD")+'</div></div></div><div class="public-member-tags">'+(m.division?'<span class="public-member-tag">'+escapeHtml(m.division)+'</span>':"")+(m.period?'<span class="public-member-tag">Periode '+escapeHtml(m.period)+'</span>':"")+'</div><div class="public-member-contact">'+(contact||'<span style="font-size:11px;color:#64758a">Kontak belum diisi</span>')+'</div></article>';
@@ -158,6 +158,7 @@
           }).join("");
         }catch(error){target.innerHTML='<div class="empty-state member-public-empty"><strong>Profil anggota belum dapat dimuat</strong><p>'+escapeHtml(error.message)+'</p></div>'}
       }
+      function normalizeMemberPhotoUrl(value){var url=String(value||"").trim();if(!/^https:\/\//i.test(url))return "";var match=url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^#]*id=|thumbnail\?[^#]*id=)([A-Za-z0-9_-]+)/i);return match?"https://drive.google.com/thumbnail?id="+match[1]+"&sz=w800":url;}
       function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
       async function loadSiteConfig(){
         try{
