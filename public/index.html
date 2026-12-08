@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123e70">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="/manifest.webmanifest">
   <meta name="description" content="Sistem Informasi Badan Permusyawaratan Desa Pegandekan, Kecamatan Kemangkon, Kabupaten Purbalingga.">
   <link rel="icon" type="image/jpeg" href="https://i.ibb.co/LXGCnxt6/logobpd.jpg">
   <link rel="apple-touch-icon" href="https://i.ibb.co/LXGCnxt6/logobpd.jpg">
@@ -21,7 +25,7 @@
     .public-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.public-card{padding:23px;border:1px solid var(--line);border-radius:12px}.public-card .symbol{font-size:23px;color:var(--blue)}.public-card h3{color:var(--navy);font-size:15px;margin:12px 0 6px}.public-card p{font-size:13px;color:var(--muted);margin:0}
     .cta{background:var(--navy);color:#fff;padding:42px;border-radius:15px;display:flex;align-items:center;justify-content:space-between;gap:30px}.cta h2{margin:0 0 7px;font-size:24px}.cta p{margin:0;color:#c9d9e8;font-size:13px}.cta .btn{white-space:nowrap}
     footer{background:#092541;color:#c8d8e7;padding:35px 0 22px}.footer-grid{display:flex;justify-content:space-between;gap:30px}.footer-brand{display:flex;align-items:center;gap:12px}.footer-brand img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:50%;padding:4px}.footer-brand b{display:block;color:#fff}.footer-brand small{font-size:11px;color:#a9bfd3}.footer-copy{font-size:11px;color:#9eb4c9;text-align:right;align-self:end}
-    @media(max-width:850px){.navlinks{gap:14px}.hero-grid{gap:25px}.about-grid{gap:25px}}@media(max-width:700px){.container{width:min(100% - 30px,560px)}.topline .container{justify-content:center;text-align:center}.topline .container span:last-child{display:none}.nav{min-height:68px}.brand{min-width:0}.brand img{width:42px;height:42px}.brand strong{font-size:15px}.brand small{font-size:10px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;padding:14px 20px 20px;border-bottom:1px solid var(--line);box-shadow:0 12px 20px #102f4d15;flex-direction:column;align-items:stretch;gap:0}.navlinks.open{display:flex}.navlinks a{padding:11px 4px}.navlinks .nav-cta{text-align:center;margin-top:7px}.hero-grid{grid-template-columns:1fr;padding:54px 0 65px;gap:24px}.hero h1{font-size:38px}.hero-mark{min-height:0;display:none}.quickgrid{grid-template-columns:1fr}.quickitem{padding:15px 19px}.quickitem+.quickitem{border-left:0;border-top:1px solid var(--line)}section{padding:58px 0}.about-grid{grid-template-columns:1fr}.function-grid,.public-grid{grid-template-columns:1fr}.cta{padding:27px;display:block}.cta .btn{margin-top:18px}.footer-grid{display:block}.footer-copy{text-align:left;margin-top:22px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+    @media(max-width:850px){.navlinks{gap:14px}.hero-grid{gap:25px}.about-grid{gap:25px}}@media(max-width:700px){.install-btn[hidden]{display:none}.container{width:min(100% - 30px,560px)}.topline .container{justify-content:center;text-align:center}.topline .container span:last-child{display:none}.nav{min-height:68px}.brand{min-width:0}.brand img{width:42px;height:42px}.brand strong{font-size:15px}.brand small{font-size:10px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;padding:14px 20px 20px;border-bottom:1px solid var(--line);box-shadow:0 12px 20px #102f4d15;flex-direction:column;align-items:stretch;gap:0}.navlinks.open{display:flex}.navlinks a{padding:11px 4px}.navlinks .nav-cta{text-align:center;margin-top:7px}.hero-grid{grid-template-columns:1fr;padding:54px 0 65px;gap:24px}.hero h1{font-size:38px}.hero-mark{min-height:0;display:none}.quickgrid{grid-template-columns:1fr}.quickitem{padding:15px 19px}.quickitem+.quickitem{border-left:0;border-top:1px solid var(--line)}section{padding:58px 0}.about-grid{grid-template-columns:1fr}.function-grid,.public-grid{grid-template-columns:1fr}.cta{padding:27px;display:block}.cta .btn{margin-top:18px}.footer-grid{display:block}.footer-copy{text-align:left;margin-top:22px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
 </head>
 <body>
@@ -32,6 +36,7 @@
         <img src="https://i.ibb.co/LXGCnxt6/logobpd.jpg" alt="Logo BPD Desa Pegandekan">
         <span><strong>SIP-BPD PEGANDEKAN</strong><small>Badan Permusyawaratan Desa</small></span>
       </a>
+      <button class="menu-btn install-btn" id="installBtn" hidden aria-label="Pasang SIP-BPD" title="Pasang SIP-BPD">＋</button>
       <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
       <nav class="navlinks" id="navLinks" aria-label="Navigasi utama">
         <a href="#beranda">Beranda</a><a href="#profil">Profil BPD</a><a href="#fungsi">Tugas & Fungsi</a><a href="#kegiatan">Kegiatan</a><a href="#informasi">Informasi Desa</a><a class="nav-cta" href="#akses">Akses SIP-BPD</a>
@@ -127,6 +132,11 @@
         });
       });
       document.getElementById('year').textContent=new Date().getFullYear();
+      var installPrompt=null,installBtn=document.getElementById("installBtn");
+      window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();installPrompt=e;installBtn.hidden=false;installBtn.textContent="＋ Pasang";});
+      installBtn.addEventListener("click",async function(){if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true;});
+      window.addEventListener("appinstalled",function(){installBtn.hidden=true;});
+      if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(err){console.warn("PWA service worker:",err);});});
     })();
   </script>
 </body>
