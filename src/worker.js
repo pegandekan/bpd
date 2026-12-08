@@ -6,11 +6,11 @@
  * remains hosted by Google Apps Script because the current frontend
  * depends on google.script.run.
  *
- * Configure SIP_BPD_GAS_URL in Cloudflare Worker Settings > Variables.
+ * SIP_BPD_GAS_URL can override the default deployment URL in Cloudflare.
  */
 export default {
   async fetch(request, env) {
-    const destination = (env.SIP_BPD_GAS_URL || "").trim();
+    const destination = (env.SIP_BPD_GAS_URL || "https://script.google.com/macros/s/AKfycbwT1TQP9V4zdwrAz2LG3ZyFNuUbg6qlGOO0ShH2h0i1d2nERw47K04FkeKCGLB3M-Yz3Q/exec").trim();
 
     if (!destination) {
       return env.ASSETS.fetch(request);
