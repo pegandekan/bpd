@@ -1,4 +1,4 @@
-# SIP-BPD Desa Pegandekan — Versi 1.4
+# SIP-BPD Desa Pegandekan — Versi 1.5
 
 Paket aplikasi SIP-BPD berbasis Google Sheets + Google Apps Script, dengan Cloudflare Worker menyajikan website publik dari folder `public`.
 
@@ -11,7 +11,7 @@ Paket aplikasi SIP-BPD berbasis Google Sheets + Google Apps Script, dengan Cloud
 - `Styles.html`: desain responsif dan cetak.
 - `Client.html`: navigasi, dashboard, formulir, pencarian, cetak, ekspor CSV, dan ganti password.
 - `appsscript.json`: manifest Google Apps Script.
-- `wrangler.jsonc`, `src/worker.js`, `public/index.html`: konfigurasi Cloudflare Worker.
+- `wrangler.jsonc`, `src/worker.js`, `public/index.html`, `public/app.html`: website informasi dan dashboard internal BPD; Worker meneruskan API same-origin ke Apps Script.
 - `releases/v1.2/`: paket versi sebelumnya.
 - `releases/v1.3/`: paket dengan pembuatan password admin awal otomatis dan fitur ganti password.
 
@@ -37,7 +37,7 @@ Paket aplikasi SIP-BPD berbasis Google Sheets + Google Apps Script, dengan Cloud
 4. Deploy Worker dari root repositori dengan `npx wrangler deploy`. File `wrangler.jsonc` mengatur Custom Domain `bpd.pegandekan.my.id`.
 5. Pastikan deployment Worker terbaru selesai, lalu uji `https://bpd.pegandekan.my.id`.
 
-Worker menyajikan file website publik dari folder `public` dan tidak mengalihkan pengunjung ke Google Apps Script. Karena itu, variabel `SIP_BPD_GAS_URL` tidak diperlukan untuk menampilkan beranda. Integrasi dashboard/login ke backend Apps Script melalui API HTTP merupakan tahap terpisah dan belum aktif pada halaman publik saat ini. Domain akar `pegandekan.my.id` tetap untuk portal utama desa.
+Worker menyajikan website dari folder `public`, menyediakan endpoint `/api` pada domain yang sama, lalu meneruskan POST JSON ke Apps Script. Pengunjung tetap berada di `bpd.pegandekan.my.id`; tidak ada iframe atau pengalihan halaman ke Google Apps Script. Nilai `GAS_URL` di `wrangler.jsonc` harus menunjuk ke deployment Web App terbaru. Domain akar `pegandekan.my.id` tetap untuk portal utama desa.
 
 ## Opsi sinkronisasi menggunakan clasp
 
