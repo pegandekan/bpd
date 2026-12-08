@@ -26,7 +26,7 @@
       BOOKS = boot.books || []; MODULES = boot.modules || [];
       $('loginView').classList.add('hidden'); $('appView').classList.remove('hidden');
       $('userInfo').textContent = USER.nama + ' · ' + USER.role;
-      renderNavigation(); await showDashboard();
+      renderNavigation(); if (result.mustChangePassword) showChangePassword(true); else await showDashboard();
     } catch (error) { $('loginError').textContent = error.message; }
     finally { $('loginButton').disabled = false; }
   });
@@ -139,17 +139,17 @@
     return `<label>${label}${control}</label>`;
   }
 
-  function showChangePassword() {
+  function showChangePassword(required) {
     ACTIVE = ''; CURRENT_DATA = null; setActiveNavigation('');
     $('mainContent').innerHTML = `
-      <div class="page-head"><div><h1 class="page-title">Ganti Password</h1><p class="muted">Perbarui password akun Anda secara berkala.</p></div></div>
+      <div class="page-head"><div><h1 class="page-title">${required ? 'Wajib Ganti Password Awal' : 'Ganti Password'}</h1><p class="muted">${required ? 'Demi keamanan, ubah password sementara sebelum menggunakan aplikasi.' : 'Perbarui password akun Anda secara berkala.'}</p></div></div>
       <section class="panel editor"><form id="passwordForm">
         <label>Password lama<input name="currentPassword" type="password" autocomplete="current-password" required></label>
         <label>Password baru<input name="newPassword" type="password" autocomplete="new-password" minlength="12" required><small class="muted">Minimal 12 karakter.</small></label>
         <label>Ulangi password baru<input name="confirmPassword" type="password" autocomplete="new-password" minlength="12" required></label>
-        <div class="form-actions"><button type="submit">Simpan Password</button><button type="button" class="secondary" id="cancelPassword">Batal</button></div>
+        <div class="form-actions"><button type="submit">Simpan Password</button>${required ? '' : '<button type="button" class="secondary" id="cancelPassword">Batal</button>'}</div>
       </form></section>`;
-    $('cancelPassword').addEventListener('click', showDashboard);
+    if (!required) $('cancelPassword').addEventListener('click', showDashboard);
     $('passwordForm').addEventListener('submit', async event => {
       event.preventDefault();
       const form = event.currentTarget, current = form.elements.currentPassword.value;
