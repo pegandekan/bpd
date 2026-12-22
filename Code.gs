@@ -26,6 +26,7 @@ const CORE = {
   TindakLanjut: ['ID', 'Tanggal', 'Sumber', 'Uraian', 'PenanggungJawab', 'TargetSelesai', 'Status', 'Catatan', 'DibuatOleh', 'DibuatPada'],
   Pengawasan: ['ID', 'Tanggal', 'Bidang', 'ObjekPengawasan', 'Temuan', 'Rekomendasi', 'TanggapanPemdes', 'Status', 'DibuatOleh', 'DibuatPada'],
   Dokumen: ['ID', 'Tanggal', 'Kategori', 'NomorDokumen', 'Judul', 'URL', 'Keterangan', 'DibuatOleh', 'DibuatPada'],
+  DokumenArsip: ['ID','Modul','RecordID','NamaFile','MimeType','URL','DriveFileID','DiunggahOleh','DiunggahPada','Catatan'],
   Publikasi: ['ID', 'Tanggal', 'Kategori', 'Judul', 'Ringkasan', 'Isi', 'GambarURL', 'LinkURL', 'StatusPublikasi', 'DibuatOleh', 'DibuatPada', 'VideoURL', 'FileURL', 'FileNama'],
   AuditLog: ['Waktu', 'UserID', 'Nama', 'Aksi', 'Modul', 'RecordID', 'Detail']
 };
@@ -129,6 +130,12 @@ function doPost(e) {
         break;
       case 'uploadDocument':
         data = apiUploadDocument(p.token, p.file || {});
+        break;
+      case 'uploadBookArchive':
+        data = apiUploadBookArchive(p.token, p.module, p.recordId, p.file || {}, p.note || '');
+        break;
+      case 'listBookArchives':
+        data = apiListBookArchives(p.token, p.module, p.recordId);
         break;
       case 'uploadPublicationMedia':
         data = apiUploadPublicationMedia(p.token, p.file || {});
@@ -789,6 +796,48 @@ function apiUploadDocument(token, fileData) {
   }
 }
 
+
+function apiUploadBookArchive(token, moduleName, recordId, fileData, note) {
+  const user = session_(token);
+  const info = moduleInfo_(String(moduleName || ''));
+  if (!/^Buku(?:[1-9]|1[0-5])$/.test(info.name) || !canWrite_(user, info.name)) {
+    throw new Error('Anda tidak memiliki izin mengarsipkan dokumen pada buku ini.');
+  }
+  recordId = clean_(recordId, 100);
+  if (!recordId) throw new Error('ID data buku tidak valid.');
+  const shBook = sheet_(info.sheet);
+  const match = shBook.getLastRow() > 1 ? shBook.getRange(2,1,shBook.getLastRow()-1,1).createTextFinder(recordId).matchEntireCell(true).findNext() : null;
+  if (!match) throw new Error('Data buku tidak ditemukan.');
+  fileData = fileData || {};
+  const name = clean_(fileData.name,180), mime = String(fileData.mimeType || '').toLowerCase();
+  if (!name || !['application/pdf','image/jpeg','image/png'].includes(mime)) throw new Error('Format arsip harus PDF, JPG, atau PNG.');
+  const encoded = String(fileData.base64 || '');
+  if (!encoded || encoded.length > 8400000) throw new Error('File kosong atau melebihi batas 6 MB.');
+  const bytes = Utilities.base64Decode(encoded);
+  if (!bytes.length || bytes.length > 6*1024*1024) throw new Error('Ukuran file maksimum 6 MB.');
+  const safeName = name.replace(/[\\\\/:*?"<>|]/g,'_');
+  const stamp = Utilities.formatDate(new Date(),APP.TZ,'yyyyMMdd_HHmmss');
+  const folder = DriveApp.getFolderById('1Bq7tW8aHRBS5kJtXfpXNKg7U3q8U4O4G');
+  const file = folder.createFile(Utilities.newBlob(bytes,mime,stamp+'_'+safeName));
+  file.setDescription('Arsip '+info.name+' | Record '+recordId+' | Diunggah oleh '+user.nama);
+  const id = Utilities.getUuid();
+  sheet_('DokumenArsip').appendRow([id,info.name,recordId,file.getName(),mime,file.getUrl(),file.getId(),user.nama,new Date(),clean_(note,500)]);
+  audit_(user,'UPLOAD',info.name,recordId,'Arsip dokumen: '+file.getName());
+  return {id:id,name:file.getName(),url:file.getUrl(),mimeType:mime};
+}
+
+function apiListBookArchives(token,moduleName,recordId) {
+  const user = session_(token);
+  const info = moduleInfo_(String(moduleName || ''));
+  if (!/^Buku(?:[1-9]|1[0-5])$/.test(info.name) || !canRead_(user,info.name)) throw new Error('Anda tidak memiliki akses ke arsip buku ini.');
+  recordId = clean_(recordId,100);
+  const sh = sheet_('DokumenArsip');
+  if (sh.getLastRow() < 2) return [];
+  return sh.getRange(2,1,sh.getLastRow()-1,10).getValues().filter(r=>String(r[1])===info.name && String(r[2])===recordId).map(r=>({
+    id:String(r[0]),name:String(r[3]),mimeType:String(r[4]),url:String(r[5]),
+    uploadedBy:String(r[7]),uploadedAt:r[8] instanceof Date?Utilities.formatDate(r[8],APP.TZ,'dd-MM-yyyy HH:mm'):String(r[8]||''),note:String(r[9]||'')
+  }));
+}
 
 function normalizeMemberPhotoUrl_(value) {
   const url = String(value || '').trim();
