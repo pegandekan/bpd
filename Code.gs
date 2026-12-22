@@ -839,6 +839,24 @@ function apiListBookArchives(token,moduleName,recordId) {
   }));
 }
 
+
+// Jalankan satu kali untuk menyiapkan tabel arsip per data buku.
+// Fungsi ini hanya membuat sheet baru jika belum ada; tidak mengubah sheet/data lama.
+function setupDokumenArsipSheet() {
+  const ss = SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty(APP.SPREADSHEET_KEY));
+  if (!ss) throw new Error('Spreadsheet SIP-BPD belum terhubung.');
+  let sh = ss.getSheetByName('DokumenArsip');
+  if (!sh) sh = ss.insertSheet('DokumenArsip');
+  const headers = ['ID','Modul','RecordID','NamaFile','MimeType','URL','DriveFileID','DiunggahOleh','DiunggahPada','Catatan'];
+  if (sh.getLastRow() === 0) sh.getRange(1,1,1,headers.length).setValues([headers]);
+  else {
+    const actual = sh.getRange(1,1,1,Math.max(1,sh.getLastColumn())).getDisplayValues()[0];
+    if (actual.slice(0,headers.length).join('\\u001f') !== headers.join('\\u001f')) throw new Error('Header DokumenArsip tidak sesuai; tidak ada perubahan dilakukan.');
+  }
+  sh.setFrozenRows(1);
+  return 'Sheet DokumenArsip siap. Data buku lama tidak diubah.';
+}
+
 function normalizeMemberPhotoUrl_(value) {
   const url = String(value || '').trim();
   if (!/^https:\/\//i.test(url)) return '';
